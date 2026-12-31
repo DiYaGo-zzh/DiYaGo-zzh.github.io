@@ -206,8 +206,8 @@ export const UI_COPY: UiCopySchema = {
       zh: '风光影集',
     },
     gallerySubheading: {
-      en: 'Peaks at sunrise, volcanic coastlines, evening streets, and deep-sky light.',
-      zh: '雪山日照金山、火山岩海岸、暮色街市，以及深空里的星云微光。',
+      en: 'Alpenglow over snow peaks, volcanic coastlines, evening streets, and deep-sky light.',
+      zh: '雪山日落金山、火山岩海岸、暮色街市，以及深空里的星云微光。',
     },
     hobbiesHeading: {
       en: 'Hobbies & Pursuits',
@@ -222,8 +222,8 @@ export const UI_COPY: UiCopySchema = {
       zh: '示例占位',
     },
     sampleNotice: {
-      en: 'Curated across 28 frames: iPhone 17 Pro Live Photos with auto-play motion loops and GPS coordinates, Nikon Z DX alpine sunrise frames, 影石 Luna Ultra coastal panoramas, and Orion Nebula (M42) deep-sky astrophotography. Drop new unmodified exports into public/photos/incoming/ and run npm run sync:photos to generate web assets.',
-      zh: '精选 28 幅作品：包含支持自动循环播放与 GPS 定位的 iPhone 17 Pro 实况照片、Nikon Z DX 雪山日照金山系列、影石 Luna Ultra 海岸全景与猎户座大星云（M42）深空摄影。将新原图导出至 public/photos/incoming/ 后运行 npm run sync:photos 即可生成轻量网页素材。',
+      en: 'Curated across 28 frames: iPhone 17 Pro Live Photos with auto-play motion loops and GPS coordinates, Nikon Z DX Nyingchi sunset alpenglow frames, 影石 Luna Ultra coastal panoramas, and Orion Nebula (M42) deep-sky astrophotography. Drop new unmodified exports into public/photos/incoming/ and run npm run sync:photos to generate web assets.',
+      zh: '精选 28 幅作品：包含支持自动循环播放与 GPS 定位的 iPhone 17 Pro 实况照片、Nikon Z DX 林芝雪山日落金山系列、影石 Luna Ultra 海岸全景与猎户座大星云（M42）深空摄影。将新原图导出至 public/photos/incoming/ 后运行 npm run sync:photos 即可生成轻量网页素材。',
     },
     liveBadge: {
       en: 'LIVE',

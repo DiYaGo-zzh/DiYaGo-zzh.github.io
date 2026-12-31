@@ -32,16 +32,16 @@ export const PHOTOS: PhotoItem[] = [
     category: 'mountain',
     date: '2025-12-13',
     title: {
-      en: 'Golden Sunrise Over Snow Peaks & River',
-      zh: '日照金山与奔涌河谷',
+      en: 'Namcha Barwa Sunset Alpenglow',
+      zh: '南迦巴瓦峰日落金山',
     },
     location: {
-      en: 'Alpine Valley',
-      zh: '雪山河谷',
+      en: 'Sosong Village, Nyingchi',
+      zh: '林芝 · 索松村',
     },
     story: {
-      en: 'First sunlight catching the jagged snowy ridge high above shadowy valley walls, while cold glacier-fed rapids rush past dark boulders below.',
-      zh: '清晨第一缕阳光点燃深谷之上的绵延雪峰，谷底冷冽的冰川急流正拍打巨石奔涌向前。',
+      en: 'Facing Mount Namcha Barwa—"the spear piercing the sky"—across the surging Yarlung Tsangpo River as sunset gilds the towering snow peaks.',
+      zh: '在奔腾的雅鲁藏布江畔，直面“刺破天际的长矛”南迦巴瓦峰，看落日余晖将巍峨雪峰群染成金色。',
     },
     exif: {
       lens: 'NIKKOR Z DX 16-50mm f/3.5-6.3 VR',
@@ -55,16 +55,16 @@ export const PHOTOS: PhotoItem[] = [
     category: 'mountain',
     date: '2025-12-15',
     title: {
-      en: 'Twin Peaks Lit by First Light',
-      zh: '晨曦初染的雪峰群',
+      en: 'Basum Tso Peaks at Sunset',
+      zh: '巴松措雪峰群',
     },
     location: {
-      en: 'Alpine Meadow',
-      zh: '高原草甸',
+      en: 'Songtsam Linka Basongcuo, Nyingchi',
+      zh: '林芝 · 松赞巴松措林卡',
     },
     story: {
-      en: 'Warm amber dawn glow striking high rocky summits across a wide valley meadow as pastel rose clouds drift overhead.',
-      zh: '开阔草甸尽头，高耸雪峰在微红朝云下染上金光，与尚处阴影中的山谷形成强烈冷暖对比。',
+      en: 'Arriving at Basum Tso just before sunset, watching the lingering golden glow wash across the distant snow peaks and open valley meadow.',
+      zh: '在日落前赶到巴松措边，于开阔草甸前欣赏日落金山的余晖将远处雪峰逐一染上金光。',
     },
     exif: {
       lens: 'NIKKOR Z DX 16-50mm f/3.5-6.3 VR',
@@ -78,16 +78,16 @@ export const PHOTOS: PhotoItem[] = [
     category: 'mountain',
     date: '2025-12-15',
     title: {
-      en: 'Grazing Beneath Golden Ridges',
-      zh: '金顶下的林间牧场',
+      en: 'Pasture Dusk Beneath Golden Summits',
+      zh: '暮色牧场与雪峰金顶',
     },
     location: {
-      en: 'Alpine Pasture',
-      zh: '雪山牧场',
+      en: 'Songtsam Linka Basongcuo, Nyingchi',
+      zh: '林芝 · 松赞巴松措林卡',
     },
     story: {
-      en: 'Quiet morning life in a dry mountain pasture framed by dark branches while distant sunlit peaks rise sharply above the blue ridge.',
-      zh: '枝影交错的高原牧场清晨，一抹金色日光正越过幽蓝近山落在远处陡峭雪峰之上。',
+      en: 'In the twilight pasture outside Songtsam Linka Basongcuo, dark branches and a grazing calf silhouette against distant steep summits catching the last sunset glow.',
+      zh: '松赞巴松措林卡前的暮色牧场，林木枝影与低头觅食的小牛相伴，最后一道日落金光正越过幽蓝近山落在远方陡峭雪峰之上。',
     },
     exif: {
       lens: 'NIKKOR Z DX 16-50mm f/3.5-6.3 VR',
@@ -101,16 +101,16 @@ export const PHOTOS: PhotoItem[] = [
     category: 'mountain',
     date: '2025-12-15',
     title: {
-      en: 'Calm Lake Facing Lit Summits',
+      en: 'Basum Tso Shore & Sunset Glow',
       zh: '静湖遥望金山',
     },
     location: {
-      en: 'Glacial Lake',
-      zh: '雪山湖畔',
+      en: 'Songtsam Linka Basongcuo, Nyingchi',
+      zh: '林芝 · 松赞巴松措林卡',
     },
     story: {
-      en: 'From a pebble shoreline along a tranquil alpine lake, gentle ripples stretch toward forested slopes and distant sunlit summits.',
-      zh: '站在碎石湖岸向深谷望去，细碎波光铺展向两岸冷杉山坡与远方闪耀着晨光的雪山尖峰。',
+      en: 'Standing on the pebble shoreline of Basum Tso in Nyingchi, looking across fine ripples toward spruce-lined slopes and snow spires lit by sunset.',
+      zh: '站在林芝巴松措的碎石湖岸向深谷望去，细碎波光铺展向两岸森林山坡与远方闪耀着落日余晖的雪山尖峰。',
     },
     exif: {
       lens: 'NIKKOR Z DX 16-50mm f/3.5-6.3 VR',
@@ -124,16 +124,16 @@ export const PHOTOS: PhotoItem[] = [
     category: 'mountain',
     date: '2025-12-15',
     title: {
-      en: 'Rippling Waters & Sunlit Peak',
-      zh: '碧波映照的金顶孤峰',
+      en: 'Rippling Basum Tso & Final Spire Light',
+      zh: '巴松措碧波与落日孤峰',
     },
     location: {
-      en: 'Glacial Lake',
-      zh: '雪山湖畔',
+      en: 'Songtsam Linka Basongcuo, Nyingchi',
+      zh: '林芝 · 松赞巴松措林卡',
     },
     story: {
-      en: 'Portrait framing emphasizing textured silver-blue lake ripples in the foreground beneath a high golden spire and soft dawn sky.',
-      zh: '竖幅构图放大前景湖面的银蓝褶皱波纹，衬托远山之巅那一抹刚被朝霞唤醒的金色峰尖。',
+      en: 'Portrait framing magnifying the textured silver-blue ripples of Basum Tso beneath a high golden spire bathed in the final light of dusk.',
+      zh: '竖幅构图放大巴松措湖面的银蓝褶皱波纹，衬托远山之巅那一抹尚被落日余晖温柔照亮的金色峰尖。',
     },
     exif: {
       lens: 'NIKKOR Z DX 16-50mm f/3.5-6.3 VR',

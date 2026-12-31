@@ -377,12 +377,6 @@ export function LightboxModal({
                 </div>
               </div>
             )}
-
-            {exifItems.length === 0 && !photo.coordinates && (
-              <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/50">
-                {t(UI_COPY.personal.noExifYet)}
-              </p>
-            )}
           </div>
 
           {hasMultiple && (

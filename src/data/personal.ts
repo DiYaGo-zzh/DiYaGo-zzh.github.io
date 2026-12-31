@@ -16,8 +16,8 @@ export const PERSONAL_PROFILE: PersonalProfile = {
     zh: '记录科研之外的风光摄影、海岸漫步与片刻随笔。',
   },
   intro: {
-    en: 'Away from training logs and experiments, I chase alpine sunrise along snowy ridges, walk volcanic coastlines across Jeju and Xiamen, wander evening markets, and point lenses toward deep-sky nebulae.',
-    zh: '在实验与论文之外，我喜欢追逐雪山的日照金山、沿着济州与厦门的海湾漫步、穿梭暮色夜市，也偶尔把镜头对准深空星云。',
+    en: 'Away from training logs and experiments, I chase sunset alpenglow over Nyingchi snow peaks, walk volcanic coastlines across Jeju and Xiamen, wander evening markets, and point lenses toward deep-sky nebulae.',
+    zh: '在实验与论文之外，我喜欢在林芝守候雪山的日落金山、沿着济州与厦门的海湾漫步、穿梭暮色夜市，也偶尔把镜头对准深空星云。',
   },
 };
 
@@ -30,15 +30,15 @@ export const HOBBIES: HobbyItem[] = [
       zh: '风光与深空摄影',
     },
     subtitle: {
-      en: 'Alpine first light, surf-washed coasts & distant nebulae',
-      zh: '雪山晨曦、海蚀礁岸与深空星云',
+      en: 'Nyingchi sunset alpenglow, surf-washed coasts & distant nebulae',
+      zh: '林芝雪山日落金山、海蚀礁岸与深空星云',
     },
     description: {
-      en: 'Drawn to alpine ridges catching sunrise on Nikon Z DX, volcanic cliffs and Live Photo tides on iPhone 17 Pro & Luna Ultra, and deep-sky exposures aimed at the Orion Nebula.',
-      zh: '偏爱用 Nikon Z DX 记录雪山日照金山，用 iPhone 17 Pro 实况与影石 Luna Ultra 捕捉海岸浪花，以及深夜面向猎户座大星云等深空天体的长时间曝光。',
+      en: 'Drawn to Nyingchi ridges glowing gold at sunset on Nikon Z DX—from Namcha Barwa at Sosong Village to Basum Tso—alongside volcanic cliffs on iPhone 17 Pro & Luna Ultra and deep-sky exposures of the Orion Nebula.',
+      zh: '偏爱用 Nikon Z DX 记录林芝雪山日落金山——从索松村远眺南迦巴瓦峰到巴松措暮色，用 iPhone 17 Pro 实况与影石 Luna Ultra 捕捉海岸浪花，以及深夜面向猎户座大星云等深空天体的长时间曝光。',
     },
     tags: [
-      { en: 'Alpine Sunrise', zh: '日照金山' },
+      { en: 'Nyingchi Alpenglow', zh: '日落金山' },
       { en: 'Live Coasts', zh: '实况山海' },
       { en: 'Deep Sky · M42', zh: '深空摄影' },
     ],
@@ -51,15 +51,15 @@ export const HOBBIES: HobbyItem[] = [
       zh: '山野与海岸漫步',
     },
     subtitle: {
-      en: 'Slow routes along glacial rivers, Olle trails & sea cliffs',
-      zh: '沿着冰川河谷、偶来小路与海崖步道前行',
+      en: 'Slow routes along Nyingchi valleys, Olle trails & sea cliffs',
+      zh: '沿着雅鲁藏布江谷、巴松措岸与偶来小路前行',
     },
     description: {
-      en: 'Walking glacial valleys, quiet lakeshores, or coastal paths like Jeju Olle Routes 7 & 10 and Tong’an Bay is my favorite way to clear the mind between research milestones.',
-      zh: '在研究间隙穿行于雪山河谷、静谧湖岸，或沿着济州偶来小路 7 号线、10 号线与厦门同安湾漫步，是清空思绪、重新找回节奏的最好方式。',
+      en: 'Walking riverside paths in Sosong Village, quiet shores at Songtsam Linka Basongcuo, or coastal trails like Jeju Olle Routes 7 & 10 and Tong’an Bay is my favorite way to clear the mind between research milestones.',
+      zh: '在研究间隙走过林芝索松村江畔与松赞巴松措林卡的静谧湖岸，或沿着济州偶来小路 7 号线、10 号线与厦门同安湾漫步，是清空思绪、重新找回节奏的最好方式。',
     },
     tags: [
-      { en: 'Alpine Valleys', zh: '雪山河谷' },
+      { en: 'Nyingchi & Basum Tso', zh: '林芝与巴松措' },
       { en: 'Olle & Bay Trails', zh: '海湾步道' },
     ],
   },
@@ -110,20 +110,20 @@ export const FIELD_NOTES: FieldNote[] = [
     id: 'note-alpine-first-light',
     date: '2025-12',
     location: {
-      en: 'Alpine Valley & Glacial Lakes',
-      zh: '雪山河谷与冰湖',
+      en: 'Sosong Village & Basum Tso, Nyingchi',
+      zh: '林芝 · 索松村与巴松措（松赞巴松措林卡）',
     },
     title: {
-      en: 'Wait for the Ridge to Catch Fire',
-      zh: '等待山脊亮起的那几分钟',
+      en: 'Sunset Alpenglow from Namcha Barwa to Basum Tso',
+      zh: '从南迦巴瓦峰到巴松措的日落金山',
     },
     excerpt: {
-      en: 'Before sunrise reaches the valley floor, the highest snow ridges already glow warm gold against cold indigo slopes—contrasting rushing glacial rapids below with still mirror-like lakes.',
-      zh: '在阳光尚未落进山谷之前，高处的雪山尖峰已经率先燃起暖金色微光；下方冰川急流奔涌、静湖波光微漾，冷暖就在一瞬间拉开层次。',
+      en: 'Across the Yarlung Tsangpo River at Sosong Village and along the tranquil shores of Songtsam Linka Basongcuo, dusk turns cold indigo valley slopes golden—lingering longest on the highest snow spires before nightfall.',
+      zh: '在林芝索松村隔着雅鲁藏布江守望“刺破天际的长矛”南迦巴瓦峰，也在松赞巴松措林卡静谧湖岸与暮色牧场前迎接日落金山——直到夜幕降临前，余晖仍温柔停留在最高雪峰尖端。',
     },
     tag: {
-      en: 'Alpine Light',
-      zh: '雪山晨光',
+      en: 'Sunset Alpenglow',
+      zh: '日落金山',
     },
   },
   {

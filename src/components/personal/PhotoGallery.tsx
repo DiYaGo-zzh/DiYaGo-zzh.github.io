@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, Compass, Info, MapPin, Radio, Sparkles } from 'lucide-react';
+import { Camera, Compass, MapPin, Radio, Sparkles } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { GALLERY_CATEGORIES, PHOTOS } from '../../data/gallery';
 import { UI_COPY } from '../../data/i18n';
@@ -153,15 +153,6 @@ export function PhotoGallery() {
             );
           })}
         </div>
-      </div>
-
-      {/* Subtle gallery notice banner */}
-      <div className="mt-6 flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/75 px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-        <Info
-          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gallery)]"
-          aria-hidden="true"
-        />
-        <p>{t(UI_COPY.personal.sampleNotice)}</p>
       </div>
 
       {/* Adaptive Masonry Grid */}
