@@ -104,16 +104,24 @@ export interface PhotoExif {
   iso?: string;
 }
 
+export interface PhotoCoordinates {
+  lat: number;
+  lon: number;
+}
+
 export interface PhotoItem {
   id: string;
   src: string;
+  liveVideoSrc?: string;
   width: number;
   height: number;
   category: Exclude<PhotoCategory, 'all'>;
   title: LocalizedText;
   location: LocalizedText;
-  date: string;
+  coordinates?: PhotoCoordinates;
+  date?: string;
   story: LocalizedText;
+  highlightBadge?: LocalizedText;
   exif?: PhotoExif;
   isSample?: boolean;
 }

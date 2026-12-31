@@ -44,6 +44,14 @@ interface UiCopySchema {
     notesHeading: LocalizedText;
     sampleBadge: LocalizedText;
     sampleNotice: LocalizedText;
+    liveBadge: LocalizedText;
+    locationLabel: LocalizedText;
+    coordinatesLabel: LocalizedText;
+    openMap: LocalizedText;
+    pauseLive: LocalizedText;
+    playLive: LocalizedText;
+    deviceInfo: LocalizedText;
+    noExifYet: LocalizedText;
     photoCountUnit: LocalizedText;
     previousPhoto: LocalizedText;
     nextPhoto: LocalizedText;
@@ -198,8 +206,8 @@ export const UI_COPY: UiCopySchema = {
       zh: '风光影集',
     },
     gallerySubheading: {
-      en: 'Collecting quiet horizons, mountain mist, and fleeting light outside the lab.',
-      zh: '在山海与夜色之间，记录实验室之外的片刻光线。',
+      en: 'Peaks at sunrise, volcanic coastlines, evening streets, and deep-sky light.',
+      zh: '雪山日照金山、火山岩海岸、暮色街市，以及深空里的星云微光。',
     },
     hobbiesHeading: {
       en: 'Hobbies & Pursuits',
@@ -214,8 +222,40 @@ export const UI_COPY: UiCopySchema = {
       zh: '示例占位',
     },
     sampleNotice: {
-      en: 'Showing local custom SVG sample artworks. Drop your real photos into public/photos/ and run npm run sync:photos to populate your gallery.',
-      zh: '当前展示本地定制 SVG 示例画作。将真实摄影照片放入 public/photos/ 并运行 npm run sync:photos 即可快速替换为你的作品。',
+      en: 'Supports auto-playing iPhone Live Photos (.mp4 loops from .mov), GPS location chips, and EXIF hardware parameters. Export unmodified originals from Apple Photos (File -> Export -> Export Unmodified Original) into public/photos/incoming/ and run npm run sync:photos to restore live motion and full EXIF.',
+      zh: '支持 iPhone 实况照片自动播放（由 .mov 自动转码为 .mp4）、GPS 地理定位标签与 EXIF 硬件参数展示。在 Apple 照片中通过「文件 → 导出 → 导出未修改的原件」放入 public/photos/incoming/ 并运行 npm run sync:photos，即可恢复实况动效与完整拍摄参数。',
+    },
+    liveBadge: {
+      en: 'LIVE',
+      zh: '实况',
+    },
+    locationLabel: {
+      en: 'Location',
+      zh: '拍摄地点',
+    },
+    coordinatesLabel: {
+      en: 'Coordinates',
+      zh: '经纬度',
+    },
+    openMap: {
+      en: 'View Map',
+      zh: '查看地图',
+    },
+    pauseLive: {
+      en: 'Pause Live',
+      zh: '暂停动图',
+    },
+    playLive: {
+      en: 'Play Live',
+      zh: '播放动图',
+    },
+    deviceInfo: {
+      en: 'Device & Parameters',
+      zh: '拍摄设备与参数',
+    },
+    noExifYet: {
+      en: 'Original EXIF/GPS pending unmodified export',
+      zh: '待导入未修改原图以读取完整拍摄参数与定位',
     },
     photoCountUnit: {
       en: 'frames',

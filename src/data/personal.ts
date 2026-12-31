@@ -16,8 +16,8 @@ export const PERSONAL_PROFILE: PersonalProfile = {
     zh: '记录科研之外的风光摄影、海岸漫步与片刻随笔。',
   },
   intro: {
-    en: 'Away from training logs and experiments, I spend time chasing coastal twilight in Xiamen, hiking misty ridges, and noticing how light reshapes quiet places.',
-    zh: '在实验与论文之外，我喜欢在厦门的海岸线等待日落与蓝调时刻，走进雾气缭绕的山谷，用镜头保留光影变化与安静的瞬间。',
+    en: 'Away from training logs and experiments, I chase first light on snow-capped peaks, explore volcanic coastlines, wander evening markets, and point lenses toward deep-sky nebulae.',
+    zh: '在实验与论文之外，我喜欢追逐雪山的日照金山、漫步在火山岩海岸与暮色街市之间，也偶尔把镜头对准深空星云。',
   },
 };
 
@@ -26,41 +26,41 @@ export const HOBBIES: HobbyItem[] = [
     id: 'landscape-photography',
     icon: 'camera',
     title: {
-      en: 'Landscape Photography',
-      zh: '风光摄影',
+      en: 'Landscape & Deep-Sky Photography',
+      zh: '风光与深空摄影',
     },
     subtitle: {
-      en: 'Natural light, slow shutters & atmospheric depth',
-      zh: '自然光影、慢门长曝与空气透视感',
+      en: 'Alpine first light, surf-washed coasts & distant nebulae',
+      zh: '雪山晨曦、海蚀礁岸与深空星云',
     },
     description: {
-      en: 'Drawn to coastlines at dusk, layered mountain mist at dawn, and night skies above quiet ridges—waiting patiently for fleeting color and clean compositions.',
-      zh: '偏爱暮色中的海岸线、破晓时分流动的山岚以及高山之上的清澈星空，享受耐心等待光线落下的过程。',
+      en: 'Drawn to alpine ridges catching sunrise, jagged volcanic shorelines, and clear-night exposures aimed at deep-sky landmarks like the Orion Nebula.',
+      zh: '偏爱破晓时分被金光点亮的雪山山脊、海浪拍打的玄武岩礁岸，以及深夜面向猎户座等深空天体的长时间曝光。',
     },
     tags: [
-      { en: 'Coastal Twilight', zh: '海滨暮色' },
-      { en: 'Long Exposure', zh: '长曝光' },
-      { en: 'Astrophotography', zh: '星空夜景' },
+      { en: 'Alpine Sunrise', zh: '日照金山' },
+      { en: 'Volcanic Coasts', zh: '火山岩海岸' },
+      { en: 'Deep Sky · M42', zh: '深空摄影' },
     ],
   },
   {
     id: 'trail-wandering',
     icon: 'compass',
     title: {
-      en: 'Hiking & Coastal Walks',
-      zh: '徒步与看海',
+      en: 'Mountain & Coastal Walks',
+      zh: '山野与海岸漫步',
     },
     subtitle: {
-      en: 'Slow routes along trails and seafronts',
-      zh: '用脚步丈量山径与海湾',
+      en: 'Slow routes along glacial rivers, pastures & sea cliffs',
+      zh: '沿着冰川河谷、草甸与海崖步道前行',
     },
     description: {
-      en: 'Walking unfamiliar ridgelines or familiar island ring roads is my favorite way to clear the mind and reset perspective between research milestones.',
-      zh: '在研究间隙沿着环岛海岸线散步或登上山脊，是清空思绪、重新找回节奏的最好方式。',
+      en: 'Walking along glacial valleys, quiet lakeshores, or coastal headlands is my favorite way to clear the mind and reset perspective between research milestones.',
+      zh: '在研究间隙穿行于雪山河谷、静谧湖岸或临海崖道，是清空思绪、重新找回节奏的最好方式。',
     },
     tags: [
-      { en: 'Ridgelines', zh: '山脊徒步' },
-      { en: 'Island Roads', zh: '环岛漫步' },
+      { en: 'Alpine Valleys', zh: '雪山河谷' },
+      { en: 'Coastal Trails', zh: '滨海步道' },
     ],
   },
   {
@@ -75,8 +75,8 @@ export const HOBBIES: HobbyItem[] = [
       zh: '构图节奏与克制的色调表达',
     },
     description: {
-      en: 'Observing how films and visual essays use shadow, grain, and spatial rhythm—and bringing that quiet discipline into photography and interface design.',
-      zh: '着迷于电影与视觉散文中对阴影、留白和空间节奏的运用，并把这种克制的审美延续到日常摄影与网页设计中。',
+      en: 'Observing how films and visual essays balance warm twilight highlights against deep slate shadows—and bringing that quiet discipline into photography and design.',
+      zh: '着迷于电影与视觉散文中对暖色高光与冷调阴影的平衡，并把这种克制的审美延续到日常摄影与网页设计中。',
     },
     tags: [
       { en: 'Color Study', zh: '色彩情绪' },
@@ -91,79 +91,79 @@ export const HOBBIES: HobbyItem[] = [
       zh: '器物与极简工具',
     },
     subtitle: {
-      en: 'Clean typography, EXIF workflows & calm software',
-      zh: '排版美学、EXIF 整理与简洁工具',
+      en: 'Clean typography, EXIF/Live Photo workflows & calm software',
+      zh: '排版美学、EXIF 与实况照片工作流',
     },
     description: {
-      en: 'Building lightweight personal utilities, organizing metadata pipelines, and refining small digital spaces that feel calm, fast, and uncluttered.',
-      zh: '喜欢折腾轻量个人小工具、梳理图片元数据工作流，打磨快速、安静、没有多余噪音的数字空间。',
+      en: 'Building lightweight personal utilities, organizing EXIF and Live Photo pipelines, and refining small digital spaces that feel calm, fast, and uncluttered.',
+      zh: '喜欢折腾轻量个人小工具、梳理图片 EXIF 与 Live Photo 处理脚本，打磨快速、安静、没有多余噪音的数字空间。',
     },
     tags: [
       { en: 'Typography', zh: '排版' },
-      { en: 'EXIF Pipeline', zh: 'EXIF 工作流' },
+      { en: 'EXIF & Live Pipeline', zh: 'EXIF 与实况流' },
     ],
   },
 ];
 
 export const FIELD_NOTES: FieldNote[] = [
   {
-    id: 'note-blue-hour-coast',
-    date: '2026-08',
+    id: 'note-alpine-first-light',
+    date: 'Note 01',
     location: {
-      en: 'Xiamen Coastline',
-      zh: '厦门海岸线',
+      en: 'Alpine Valley & Glacial Lakes',
+      zh: '雪山河谷与冰湖',
     },
     title: {
-      en: 'The Ten Minutes After Sunset',
-      zh: '日落后的十分钟',
+      en: 'Wait for the Ridge to Catch Fire',
+      zh: '等待山脊亮起的那几分钟',
     },
     excerpt: {
-      en: 'Right after the sun dips behind the islands, the sea stops glaring and starts acting like a mirror—holding warm terracotta clouds on one side and cool slate indigo on the other.',
-      zh: '太阳沉入海岛之后的那十分钟，海面不再刺眼，而是像镜面一样同时承接暖橘色的余晖与冷冽的蓝调天光。',
+      en: 'Before sunrise reaches the valley floor, the highest snow ridges already glow warm gold against cold indigo slopes—contrasting rushing glacial rapids below with still mirror-like lakes.',
+      zh: '在阳光尚未落进山谷之前，高处的雪山尖峰已经率先燃起暖金色微光；下方冰川急流奔涌、静湖波光微漾，冷暖就在一瞬间拉开层次。',
     },
     tag: {
-      en: 'Coastal Light',
-      zh: '海滨光影',
+      en: 'Alpine Light',
+      zh: '雪山晨光',
     },
   },
   {
-    id: 'note-dawn-mist',
-    date: '2026-05',
+    id: 'note-orion-deep-sky',
+    date: 'Note 02',
     location: {
-      en: 'Highland Ridge',
-      zh: '山间高地',
+      en: 'Deep Sky · Orion (M42)',
+      zh: '深空夜幕 · 猎户座星区',
     },
     title: {
-      en: 'When Fog Draws the Depth Map',
-      zh: '当薄雾勾勒出景深',
+      en: 'Gathering Photons from 1,344 Light-Years Away',
+      zh: '收集来自一千三百余光年外的光子',
     },
     excerpt: {
-      en: 'Morning haze simplifies noisy mountain terrain into clean ink-wash layers. Every ridge separates naturally by contrast alone, reminding me why atmospheric perspective matters in both vision and art.',
-      zh: '清晨山雾会把繁杂的山体简化为层层叠叠的水墨轮廓。仅靠对比度衰减就能自然拉开前后景深，这也是自然界最迷人的视觉层次。',
+      en: 'Pointing optics at the Orion Nebula trades instant street framing for patient tracking—letting faint ionized hydrogen clouds and the blue dust of the Running Man Nebula emerge from darkness.',
+      zh: '把镜头对准猎户座大星云，需要的不再是街头抓拍的敏捷，而是耐心的赤道仪跟踪——让玫瑰色的电离氢云气与幽蓝反射星尘从漆黑天幕中缓缓浮现。',
     },
     tag: {
-      en: 'Mountain Dawn',
-      zh: '晨雾山峦',
+      en: 'Deep Sky',
+      zh: '深空摄影',
     },
   },
   {
-    id: 'note-rainy-harbor',
-    date: '2026-03',
+    id: 'note-jeju-volcanic-shore',
+    date: 'Note 03',
     location: {
-      en: 'Harbor Promenade',
-      zh: '港口夜色',
+      en: 'Jeju Volcanic Coastline',
+      zh: '济州火山岩海岸',
     },
     title: {
-      en: 'Reflections on Wet Stone',
-      zh: '雨后石板路上的倒影',
+      en: 'Basalt Cliffs and Changing Tides',
+      zh: '黑色玄武岩与变化的海天',
     },
     excerpt: {
-      en: 'Rainy evenings double the city lights. A wet pavement turns ordinary streetlamps and harbor beacons into vertical brushstrokes across dark slate.',
-      zh: '雨夜会让城市的灯光翻倍。被雨水浸润的石板地面把寻常路灯与港湾灯塔拉成深色画布上纵向延伸的笔触。',
+      en: 'Along volcanic shorelines, the weather shifts the entire palette in minutes—from silver overcast surf against black basalt to stratified brown tuff cliffs dropping into turquoise water.',
+      zh: '在火山岩海岸，天气只需几分钟就会改写整片海面的色调——时而是阴云下泛白的浪花拍打黑礁，时而是晴空下层叠褐岩直入翠蓝海湾。',
     },
     tag: {
-      en: 'Rainy Night',
-      zh: '雨夜街头',
+      en: 'Volcanic Coast',
+      zh: '海岛礁岸',
     },
   },
 ];

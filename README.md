@@ -18,9 +18,10 @@ The site separates scholarly identity and personal photography into two cohesive
    - 学术简介、导师信息、研究方向、最新动态、荣誉奖项、代表论文（含一键复制 BibTeX 弹窗）与教育经历时间线。
 
 2. **Personal & Gallery Space / 生活与摄影空间 (`/gallery/`)**
-   - Adaptive masonry landscape gallery with category filters (`All` / `Coast` / `Mountain` / `Night` / `Urban`) and a darkroom EXIF lightbox (`Esc`, `←`, `→`).
-   - Hobbies grid and short field notes.
-   - 自适应瀑布流风景摄影画廊，支持分类筛选与暗房风 EXIF 详情灯箱，附带兴趣爱好卡片与摄影随笔。
+   - Adaptive masonry landscape gallery with category filters (`All` / `Coast` / `Mountain` / `Night` / `Urban`) and a darkroom lightbox (`Esc`, `←`, `→`).
+   - Supports auto-playing **iPhone Live Photos** (`.mp4` loops paired with still `.jpg` posters, respecting `prefers-reduced-motion: reduce` and interactive `Play Live / Pause Live` toggle), **EXIF device & exposure metadata**, and **GPS coordinates** with OpenStreetMap links.
+   - Hobbies grid and field notes.
+   - 自适应瀑布流风景与深空摄影画廊，支持分类筛选与暗房风详情灯箱，支持 **iPhone 实况照片（Live Photo）自动循环播放与暂停控制**、**器材与曝光参数（EXIF）展示** 及 **GPS 经纬度与地图链接**，并附带兴趣爱好与随笔卡片。
 
 3. **Bilingual & Theme System / 双语与主题切换**
    - Instant `EN / 中文` switching persisted in `localStorage`.
@@ -37,15 +38,17 @@ DiYaGo-Homepage/
 │   ├── avatar.jpg                 # Profile avatar
 │   ├── icons/                     # Favicons & web manifest
 │   └── photos/
-│       └── samples/               # Built-in sample placeholder SVGs
+│       ├── gallery/               # Web-ready .jpg photos & paired .mp4 Live Photos
+│       ├── incoming/              # Drop-in folder for Apple Photos unmodified originals
+│       └── samples/               # Legacy sample SVG artworks (ignored by sync:photos)
 ├── scripts/
 │   ├── postbuild.mjs              # Generates /gallery/, /publications/, and 404.html SPA fallbacks
-│   └── sync-photos.mjs            # Scans public/photos/ and extracts EXIF metadata via exifr
+│   └── sync-photos.mjs            # Converts HEIC/MOV, extracts EXIF+GPS, outputs PhotoItem[]
 ├── src/
 │   ├── components/
 │   │   ├── academic/              # Academic UI sections & BibTeX modal
 │   │   ├── layout/                # Header, SpaceSwitcher, Footer
-│   │   └── personal/              # Personal hero, masonry gallery, lightbox, hobbies, notes
+│   │   └── personal/              # Personal hero, masonry gallery, Live Photo lightbox, hobbies, notes
 │   ├── context/AppContext.tsx     # Locale, theme, and dual-space URL routing state
 │   ├── data/
 │   │   ├── academic.ts            # Academic profile, news, honors, publications, education
@@ -56,7 +59,7 @@ DiYaGo-Homepage/
 │   ├── App.tsx
 │   ├── index.css                  # Tailwind v4 theme & CSS custom properties
 │   └── main.tsx
-├── CONTENT_GUIDE.md               # Detailed bilingual content & photo maintenance guide
+├── CONTENT_GUIDE.md               # Detailed bilingual content, Live Photo & EXIF/GPS guide
 ├── index.html
 ├── package.json
 └── vite.config.ts
@@ -86,10 +89,12 @@ npm run build
 # Preview built dist/ locally / 本地预览构建后的 dist/ 产物
 npm run preview
 
-# Scan public/photos/ (excluding samples/) and print EXIF metadata snippets
-# 扫描 public/photos/（自动跳过 samples/）并提取 EXIF 元数据生成代码片段
+# Convert incoming Apple Photos (.HEIC/.JPG + .MOV), extract EXIF+GPS, and print PhotoItem[] snippets
+# 处理 public/photos/incoming/ 中的原图与实况视频，提取 EXIF/GPS 并生成 PhotoItem[] 代码片段
 npm run sync:photos
 ```
+
+`sync:photos` also supports `npm run sync:photos -- --force` (re-convert all media) and `npm run sync:photos -- --json` (JSON output only).
 
 ---
 
@@ -97,16 +102,15 @@ npm run sync:photos
 
 All editable content lives under `src/data/` so you rarely need to touch UI components:
 
-所有日常需要更新的文本与图片配置都集中在 `src/data/` 目录下：
-
 - **Academic data / 学术内容**：`src/data/academic.ts`
 - **Personal intro, hobbies & notes / 个人简介、爱好与随笔**：`src/data/personal.ts`
-- **Photo gallery entries / 摄影画廊作品**：`src/data/gallery.ts`（配合 `public/photos/` 与 `npm run sync:photos`）
+- **Photo gallery entries / 摄影画廊作品**：`src/data/gallery.ts`
+- **Apple Photos Live Photo & EXIF/GPS import / 实况与原图导入**：drop unmodified exports into `public/photos/incoming/` and run `npm run sync:photos`
 - **UI labels / 界面固定文案**：`src/data/i18n.ts`
 
-See [CONTENT_GUIDE.md](./CONTENT_GUIDE.md) for step-by-step instructions and ready-to-copy templates.
+See [CONTENT_GUIDE.md](./CONTENT_GUIDE.md) for step-by-step instructions (including Apple Photos `Export Unmodified Original` / `导出未修改的原件`) and ready-to-copy templates.
 
-完整编辑示例与照片导入流程请查阅 [CONTENT_GUIDE.md](./CONTENT_GUIDE.md)。
+完整编辑示例、Apple 照片原图导出步骤与实况照片配置请查阅 [CONTENT_GUIDE.md](./CONTENT_GUIDE.md)。
 
 ---
 
