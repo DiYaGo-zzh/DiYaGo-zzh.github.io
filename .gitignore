@@ -14,3 +14,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Raw camera / Apple Photos exports (kept locally, excluded from Git & dist)
+public/photos/incoming/*
+!public/photos/incoming/.gitkeep

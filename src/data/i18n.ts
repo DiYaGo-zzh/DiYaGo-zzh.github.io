@@ -222,8 +222,8 @@ export const UI_COPY: UiCopySchema = {
       zh: '示例占位',
     },
     sampleNotice: {
-      en: 'Supports auto-playing iPhone Live Photos (.mp4 loops from .mov), GPS location chips, and EXIF hardware parameters. Export unmodified originals from Apple Photos (File -> Export -> Export Unmodified Original) into public/photos/incoming/ and run npm run sync:photos to restore live motion and full EXIF.',
-      zh: '支持 iPhone 实况照片自动播放（由 .mov 自动转码为 .mp4）、GPS 地理定位标签与 EXIF 硬件参数展示。在 Apple 照片中通过「文件 → 导出 → 导出未修改的原件」放入 public/photos/incoming/ 并运行 npm run sync:photos，即可恢复实况动效与完整拍摄参数。',
+      en: 'Curated across 28 frames: iPhone 17 Pro Live Photos with auto-play motion loops and GPS coordinates, Nikon Z DX alpine sunrise frames, 影石 Luna Ultra coastal panoramas, and Orion Nebula (M42) deep-sky astrophotography. Drop new unmodified exports into public/photos/incoming/ and run npm run sync:photos to generate web assets.',
+      zh: '精选 28 幅作品：包含支持自动循环播放与 GPS 定位的 iPhone 17 Pro 实况照片、Nikon Z DX 雪山日照金山系列、影石 Luna Ultra 海岸全景与猎户座大星云（M42）深空摄影。将新原图导出至 public/photos/incoming/ 后运行 npm run sync:photos 即可生成轻量网页素材。',
     },
     liveBadge: {
       en: 'LIVE',

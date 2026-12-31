@@ -38,11 +38,11 @@ DiYaGo-Homepage/
 │   ├── avatar.jpg                 # Profile avatar
 │   ├── icons/                     # Favicons & web manifest
 │   └── photos/
-│       ├── gallery/               # Web-ready .jpg photos & paired .mp4 Live Photos
-│       ├── incoming/              # Drop-in folder for Apple Photos unmodified originals
+│       ├── gallery/               # Web-ready .jpg photos & .mp4 Live Photo / motion clips
+│       ├── incoming/              # Local raw exports (gitignored & excluded from dist/)
 │       └── samples/               # Legacy sample SVG artworks (ignored by sync:photos)
 ├── scripts/
-│   ├── postbuild.mjs              # Generates /gallery/, /publications/, and 404.html SPA fallbacks
+│   ├── postbuild.mjs              # Strips dist/photos/incoming/ & generates SPA fallbacks
 │   └── sync-photos.mjs            # Converts HEIC/MOV, extracts EXIF+GPS, outputs PhotoItem[]
 ├── src/
 │   ├── components/
@@ -105,7 +105,7 @@ All editable content lives under `src/data/` so you rarely need to touch UI comp
 - **Academic data / 学术内容**：`src/data/academic.ts`
 - **Personal intro, hobbies & notes / 个人简介、爱好与随笔**：`src/data/personal.ts`
 - **Photo gallery entries / 摄影画廊作品**：`src/data/gallery.ts`
-- **Apple Photos Live Photo & EXIF/GPS import / 实况与原图导入**：drop unmodified exports into `public/photos/incoming/` and run `npm run sync:photos`
+- **Apple Photos Live Photo & EXIF/GPS import / 实况与原图导入**：drop unmodified exports into `public/photos/incoming/` (`gitignored` and stripped from `dist/` by `scripts/postbuild.mjs`) and run `npm run sync:photos` to prepare web-ready `.jpg` / `.mp4` assets in `public/photos/gallery/`.
 - **UI labels / 界面固定文案**：`src/data/i18n.ts`
 
 See [CONTENT_GUIDE.md](./CONTENT_GUIDE.md) for step-by-step instructions (including Apple Photos `Export Unmodified Original` / `导出未修改的原件`) and ready-to-copy templates.

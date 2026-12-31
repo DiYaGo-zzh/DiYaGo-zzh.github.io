@@ -31,8 +31,204 @@ const ALL_IMAGE_EXTENSIONS = new Set([
 ]);
 const VIDEO_EXTENSIONS = new Set(['.mov', '.mp4', '.m4v']);
 
+const SWIFT_BIN = '/usr/bin/swift';
 const SIPS_BIN = '/usr/bin/sips';
 const AVCONVERT_BIN = '/usr/bin/avconvert';
+const MAX_WEB_IMAGE_DIMENSION = 2200;
+
+// Maps the raw original filenames kept in public/photos/incoming/ to their curated gallery stems
+// so `npm run sync:photos` stays idempotent and never creates duplicate IMG_*.jpg files.
+const CURATED_INCOMING_STEMS = {
+  '1791164836004': 'alpine-01-sunrise-river',
+  '1791164836107': 'alpine-02-golden-peaks',
+  '1791164836054': 'alpine-03-pasture-peaks',
+  '1791164836030': 'alpine-04-lake-reflection',
+  '1791164893133': 'alpine-05-lake-portrait',
+  'kkimageeditexport-362ae550-093b-47bb-8db6-c1109b2d2cd0': 'astro-orion-nebula-m42',
+  'img_0167': 'live-01-jeju-dodu-coast',
+  'img_0172': 'live-02-seogwipo-yerae-camp',
+  'img_0188': 'live-03-seogwipo-hwangwuji',
+  'img_0198': 'live-04-seogwipo-olle7',
+  'img_0236': 'live-05-seogwipo-street',
+  'img_0246': 'live-06-sagye-black-sand',
+  'img_0256': 'live-07-sagye-sea-cliff',
+  'img_0260': 'live-08-yongmeori-bay',
+  'img_0281': 'live-09-sagye-meadow-sanbangsan',
+  'img_0297': 'live-10-songaksan-bay',
+  'img_0306': 'live-11-songaksan-cliffs',
+  'img_0440': 'live-12-xiamen-tongan-bay',
+  '4055': 'luna-01-jeju-coastal-bay',
+  '4056': 'luna-02-basalt-surf',
+  '4057': 'luna-03-songaksan-trail',
+  '4058': 'luna-04-sanbangsan-dome',
+  '4059': 'luna-05-sanbangsan-rainbow',
+  '4060': 'luna-06-oedolgae-stacks',
+  '4061': 'luna-07-hwangwuji-bridge',
+  '4062': 'luna-08-oedolgae-waterfall',
+  '3970_raw': 'motion-oedolgae-surf',
+};
+
+const SWIFT_INSPECT_SCRIPT = `
+import Foundation
+import ImageIO
+import AVFoundation
+
+let stdinData = FileHandle.standardInput.readDataToEndOfFile()
+guard let paths = try? JSONSerialization.jsonObject(with: stdinData) as? [String] else {
+  print("{}")
+  exit(0)
+}
+
+var results: [String: [String: Any]] = [:]
+
+for path in paths {
+  let url = URL(fileURLWithPath: path)
+  let ext = url.pathExtension.lowercased()
+
+  if ["mov", "mp4", "m4v", "webm"].contains(ext) {
+    let asset = AVURLAsset(url: url)
+    let sem = DispatchSemaphore(value: 0)
+    var info: [String: Any] = [:]
+    let _ = Task {
+      if let track = try? await asset.loadTracks(withMediaType: .video).first {
+        if let nat = try? await track.load(.naturalSize),
+           let tf = try? await track.load(.preferredTransform) {
+          let rect = CGRect(origin: .zero, size: nat).applying(tf)
+          info["width"] = Int(round(abs(rect.width)))
+          info["height"] = Int(round(abs(rect.height)))
+        }
+      }
+      if let dur = try? await asset.load(.duration) {
+        let secs = CMTimeGetSeconds(dur)
+        if secs.isFinite && secs > 0 {
+          info["duration"] = (secs * 100).rounded() / 100
+        }
+      }
+      sem.signal()
+    }
+    sem.wait()
+    results[path] = info
+    continue
+  }
+
+  guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
+        let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [String: Any] else {
+    continue
+  }
+
+  var info: [String: Any] = [:]
+  var w = props[kCGImagePropertyPixelWidth as String] as? Int ?? 0
+  var h = props[kCGImagePropertyPixelHeight as String] as? Int ?? 0
+  let ori = props[kCGImagePropertyOrientation as String] as? Int ?? 1
+  if [5, 6, 7, 8].contains(ori), w > 0, h > 0 {
+    swap(&w, &h)
+  }
+  if w > 0 { info["width"] = w }
+  if h > 0 { info["height"] = h }
+  info["orientation"] = ori
+
+  if let tiff = props[kCGImagePropertyTIFFDictionary as String] as? [String: Any] {
+    if let make = tiff[kCGImagePropertyTIFFMake as String] as? String { info["make"] = make }
+    if let model = tiff[kCGImagePropertyTIFFModel as String] as? String { info["model"] = model }
+    if let dt = tiff[kCGImagePropertyTIFFDateTime as String] as? String { info["tiffDate"] = dt }
+  }
+
+  if let exif = props[kCGImagePropertyExifDictionary as String] as? [String: Any] {
+    if let lens = exif[kCGImagePropertyExifLensModel as String] as? String { info["lens"] = lens }
+    if let fl35 = exif[kCGImagePropertyExifFocalLenIn35mmFilm as String] as? Double {
+      info["focalLength35"] = fl35
+    }
+    if let fl = exif[kCGImagePropertyExifFocalLength as String] as? Double {
+      info["focalLength"] = fl
+    }
+    if let fnum = exif[kCGImagePropertyExifFNumber as String] as? Double {
+      info["fNumber"] = fnum
+    }
+    if let exp = exif[kCGImagePropertyExifExposureTime as String] as? Double {
+      info["exposureTime"] = exp
+    }
+    if let isoArr = exif[kCGImagePropertyExifISOSpeedRatings as String] as? [Int], let first = isoArr.first {
+      info["iso"] = first
+    }
+    if let dto = exif[kCGImagePropertyExifDateTimeOriginal as String] as? String {
+      info["dateTimeOriginal"] = dto
+    }
+    if let dtd = exif[kCGImagePropertyExifDateTimeDigitized as String] as? String {
+      info["dateTimeDigitized"] = dtd
+    }
+  }
+
+  if let gps = props[kCGImagePropertyGPSDictionary as String] as? [String: Any],
+     var lat = gps[kCGImagePropertyGPSLatitude as String] as? Double,
+     var lon = gps[kCGImagePropertyGPSLongitude as String] as? Double {
+    let latRef = (gps[kCGImagePropertyGPSLatitudeRef as String] as? String ?? "N").uppercased()
+    let lonRef = (gps[kCGImagePropertyGPSLongitudeRef as String] as? String ?? "E").uppercased()
+    if latRef == "S" && lat > 0 { lat = -lat }
+    if lonRef == "W" && lon > 0 { lon = -lon }
+    info["lat"] = lat
+    info["lon"] = lon
+  }
+
+  results[path] = info
+}
+
+if let data = try? JSONSerialization.data(withJSONObject: results),
+   let text = String(data: data, encoding: .utf8) {
+  print(text)
+} else {
+  print("{}")
+}
+`;
+
+const SWIFT_CONVERT_IMAGE_SCRIPT = `
+import Foundation
+import ImageIO
+import UniformTypeIdentifiers
+
+let args = CommandLine.arguments
+guard args.count >= 4, let maxDim = Int(args[3]) else {
+  fputs("usage: swift-convert <in> <out> <maxDim>\\n", stderr)
+  exit(1)
+}
+
+let inURL = URL(fileURLWithPath: args[1])
+let outURL = URL(fileURLWithPath: args[2])
+
+guard let src = CGImageSourceCreateWithURL(inURL as CFURL, nil) else {
+  fputs("Cannot read input image\\n", stderr)
+  exit(1)
+}
+
+let opts: [CFString: Any] = [
+  kCGImageSourceCreateThumbnailFromImageAlways: true,
+  kCGImageSourceCreateThumbnailWithTransform: true,
+  kCGImageSourceThumbnailMaxPixelSize: maxDim
+]
+
+guard let cgImg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else {
+  fputs("Cannot render upright thumbnail\\n", stderr)
+  exit(1)
+}
+
+guard let dst = CGImageDestinationCreateWithURL(outURL as CFURL, UTType.jpeg.identifier as CFString, 1, nil) else {
+  fputs("Cannot open destination jpeg\\n", stderr)
+  exit(1)
+}
+
+var props = (CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any]) ?? [:]
+props[kCGImagePropertyOrientation] = 1
+if var tiff = props[kCGImagePropertyTIFFDictionary as String as CFString] as? [CFString: Any] {
+  tiff[kCGImagePropertyTIFFOrientation] = 1
+  props[kCGImagePropertyTIFFDictionary] = tiff
+}
+props[kCGImageDestinationLossyCompressionQuality] = 0.85
+
+CGImageDestinationAddImage(dst, cgImg, props as CFDictionary)
+if !CGImageDestinationFinalize(dst) {
+  fputs("Failed to write destination jpeg\\n", stderr)
+  exit(1)
+}
+`;
 
 async function loadExifr() {
   try {
@@ -143,7 +339,11 @@ function inferCategory(filePath) {
   if (/(orion|nebula|star|milky|astro|night)/.test(lower)) {
     return 'night';
   }
-  if (/(coast|sea|ocean|bay|beach|harbor|harbour|shore|cliff|surf|wave)/.test(lower)) {
+  if (
+    /(coast|sea|ocean|bay|beach|harbor|harbour|shore|cliff|surf|wave|sagye|songaksan|yongmeori|hwangwuji|oedolgae|dodu|tongan)/.test(
+      lower,
+    )
+  ) {
     return 'coast';
   }
   return 'mountain';
@@ -154,6 +354,62 @@ function needsRebuild(sourcePath, targetPath, force) {
     return true;
   }
   return statSync(sourcePath).mtimeMs > statSync(targetPath).mtimeMs;
+}
+
+function inspectWithSwift(filePaths) {
+  if (filePaths.length === 0 || !existsSync(SWIFT_BIN)) {
+    return {};
+  }
+  try {
+    const out = execFileSync(SWIFT_BIN, ['-e', SWIFT_INSPECT_SCRIPT], {
+      input: JSON.stringify(filePaths),
+      encoding: 'utf8',
+      maxBuffer: 10 * 1024 * 1024,
+    });
+    return JSON.parse(out.trim() || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function normalizeSwiftMetadata(raw) {
+  if (!raw || typeof raw !== 'object') {
+    return {};
+  }
+
+  const exifEntries = {
+    camera: formatCamera(raw.make, raw.model),
+    lens: typeof raw.lens === 'string' ? raw.lens.trim() || undefined : undefined,
+    focalLength: formatFocalLength(raw.focalLength35 ?? raw.focalLength),
+    aperture: formatAperture(raw.fNumber),
+    shutter: formatShutterSpeed(raw.exposureTime),
+    iso: typeof raw.iso === 'number' && Number.isFinite(raw.iso) ? `ISO ${raw.iso}` : undefined,
+  };
+
+  const cleanExif = Object.fromEntries(
+    Object.entries(exifEntries).filter(([, value]) => value !== undefined),
+  );
+
+  const date = formatIsoDate(raw.dateTimeOriginal ?? raw.dateTimeDigitized ?? raw.tiffDate);
+  const coordinates =
+    typeof raw.lat === 'number' &&
+    typeof raw.lon === 'number' &&
+    Number.isFinite(raw.lat) &&
+    Number.isFinite(raw.lon)
+      ? {
+          lat: Number(raw.lat.toFixed(6)),
+          lon: Number(raw.lon.toFixed(6)),
+        }
+      : undefined;
+
+  return {
+    ...(typeof raw.width === 'number' && raw.width > 0 ? { width: raw.width } : {}),
+    ...(typeof raw.height === 'number' && raw.height > 0 ? { height: raw.height } : {}),
+    ...(typeof raw.duration === 'number' && raw.duration > 0 ? { duration: raw.duration } : {}),
+    ...(Object.keys(cleanExif).length > 0 ? { exif: cleanExif } : {}),
+    ...(date ? { date } : {}),
+    ...(coordinates ? { coordinates } : {}),
+  };
 }
 
 function measureDimensionsWithSips(filePath) {
@@ -180,19 +436,42 @@ function measureDimensionsWithSips(filePath) {
   }
 }
 
-function convertImageToJpeg(sourcePath, destPath) {
+function convertImageToWebJpeg(sourcePath, destPath, maxDim = MAX_WEB_IMAGE_DIMENSION) {
   mkdirSync(dirname(destPath), { recursive: true });
+  if (existsSync(SWIFT_BIN)) {
+    execFileSync(SWIFT_BIN, ['-e', SWIFT_CONVERT_IMAGE_SCRIPT, sourcePath, destPath, String(maxDim)], {
+      stdio: 'pipe',
+    });
+    return 'swift-imageio';
+  }
+
   if (existsSync(SIPS_BIN)) {
     execFileSync(
       SIPS_BIN,
-      ['-s', 'format', 'jpeg', '-s', 'formatOptions', '90', sourcePath, '--out', destPath],
+      [
+        '-Z',
+        String(maxDim),
+        '-s',
+        'format',
+        'jpeg',
+        '-s',
+        'formatOptions',
+        '85',
+        sourcePath,
+        '--out',
+        destPath,
+      ],
       { stdio: 'pipe' },
     );
     return 'sips';
   }
 
   try {
-    execFileSync('magick', [sourcePath, '-quality', '90', destPath], { stdio: 'pipe' });
+    execFileSync(
+      'magick',
+      [sourcePath, '-auto-orient', '-resize', `${maxDim}x${maxDim}>`, '-quality', '85', destPath],
+      { stdio: 'pipe' },
+    );
     return 'magick';
   } catch {
     execFileSync('ffmpeg', ['-y', '-i', sourcePath, '-q:v', '2', destPath], { stdio: 'pipe' });
@@ -202,18 +481,12 @@ function convertImageToJpeg(sourcePath, destPath) {
 
 function convertVideoToMp4(sourcePath, destPath) {
   mkdirSync(dirname(destPath), { recursive: true });
-  const ext = extname(sourcePath).toLowerCase();
-  if (ext === '.mp4') {
-    copyFileSync(sourcePath, destPath);
-    return 'copy';
-  }
-
   if (existsSync(AVCONVERT_BIN)) {
     execFileSync(
       AVCONVERT_BIN,
       [
         '--preset',
-        'Preset1920x1080',
+        'Preset1280x720',
         '--source',
         sourcePath,
         '--output',
@@ -223,6 +496,12 @@ function convertVideoToMp4(sourcePath, destPath) {
       { stdio: 'pipe' },
     );
     return 'avconvert';
+  }
+
+  const ext = extname(sourcePath).toLowerCase();
+  if (ext === '.mp4') {
+    copyFileSync(sourcePath, destPath);
+    return 'copy';
   }
 
   execFileSync(
@@ -245,7 +524,7 @@ function convertVideoToMp4(sourcePath, destPath) {
   return 'ffmpeg';
 }
 
-async function readExifAndGps(exifr, filePath) {
+async function readExifAndGpsFallback(exifr, filePath) {
   if (!exifr?.parse) {
     return {};
   }
@@ -282,7 +561,7 @@ async function readExifAndGps(exifr, filePath) {
           focalLength: formatFocalLength(raw.FocalLengthIn35mmFormat ?? raw.FocalLength),
           aperture: formatAperture(raw.FNumber),
           shutter: formatShutterSpeed(raw.ExposureTime),
-          iso: typeof raw.ISO === 'number' && Number.isFinite(raw.ISO) ? String(raw.ISO) : undefined,
+          iso: typeof raw.ISO === 'number' && Number.isFinite(raw.ISO) ? `ISO ${raw.ISO}` : undefined,
         }
       : {};
 
@@ -304,18 +583,23 @@ async function readExifAndGps(exifr, filePath) {
           }
         : undefined;
 
-    const exifWidth = raw && typeof raw.ExifImageWidth === 'number' ? raw.ExifImageWidth : undefined;
-    const exifHeight =
-      raw && typeof raw.ExifImageHeight === 'number' ? raw.ExifImageHeight : undefined;
-    const rotated =
-      raw && typeof raw.Orientation === 'number' && [5, 6, 7, 8].includes(raw.Orientation);
+    let width = raw && typeof raw.ExifImageWidth === 'number' ? raw.ExifImageWidth : undefined;
+    let height = raw && typeof raw.ExifImageHeight === 'number' ? raw.ExifImageHeight : undefined;
+    if (
+      width &&
+      height &&
+      raw &&
+      typeof raw.Orientation === 'number' &&
+      [5, 6, 7, 8].includes(raw.Orientation)
+    ) {
+      [width, height] = [height, width];
+    }
 
     return {
       ...(Object.keys(cleanExif).length > 0 ? { exif: cleanExif } : {}),
       ...(date ? { date } : {}),
       ...(coordinates ? { coordinates } : {}),
-      ...(exifWidth && exifHeight ? { exifWidth, exifHeight } : {}),
-      ...(rotated ? { rotated: true } : {}),
+      ...(width && height ? { width, height } : {}),
     };
   } catch {
     return {};
@@ -357,8 +641,15 @@ function groupIncomingPairs(filePaths, baseDir) {
   return [...groups.values()];
 }
 
-async function processIncomingSources({ exifr, force, quiet }) {
-  const incomingFiles = collectFiles(incomingDir);
+async function readMetadata(swiftMap, exifr, filePath) {
+  if (swiftMap[filePath]) {
+    return normalizeSwiftMetadata(swiftMap[filePath]);
+  }
+  return readExifAndGpsFallback(exifr, filePath);
+}
+
+async function processIncomingSources({ exifr, force, quiet, processIncoming }) {
+  const incomingFiles = processIncoming ? collectFiles(incomingDir) : [];
   const rootLooseFiles = collectFiles(photosDir, {
     excludedTopDirs: new Set(['samples', 'gallery', 'incoming']),
   });
@@ -368,15 +659,35 @@ async function processIncomingSources({ exifr, force, quiet }) {
     ...groupIncomingPairs(rootLooseFiles, photosDir),
   ];
 
+  const allIncomingPaths = groups.flatMap((group) =>
+    [group.stillPath, group.videoPath].filter(Boolean),
+  );
+  const swiftIncomingMap = inspectWithSwift(allIncomingPaths);
+
   const preservedMetaBySrc = new Map();
   let convertedImages = 0;
   let convertedVideos = 0;
 
   for (const group of groups) {
+    const mappedStem = CURATED_INCOMING_STEMS[group.stem.toLowerCase()] ?? group.stem;
+
     if (!group.stillPath) {
+      if (group.videoPath && CURATED_INCOMING_STEMS[group.stem.toLowerCase()]) {
+        const destVideoPath = resolve(galleryDir, group.relDir, `${mappedStem}.mp4`);
+        if (needsRebuild(group.videoPath, destVideoPath, force)) {
+          const tool = convertVideoToMp4(group.videoPath, destVideoPath);
+          convertedVideos += 1;
+          if (!quiet) {
+            console.log(
+              `sync-photos: converted motion video ${relative(rootDir, group.videoPath)} -> ${relative(rootDir, destVideoPath)} (${tool})`,
+            );
+          }
+        }
+        continue;
+      }
       if (!quiet && group.videoPath) {
         console.warn(
-          `sync-photos: skipping unpaired video ${relative(rootDir, group.videoPath)} (no matching still image).`,
+          `sync-photos: standalone video in incoming (${relative(rootDir, group.videoPath)}) — pair a poster image or convert manually.`,
         );
       }
       continue;
@@ -384,17 +695,22 @@ async function processIncomingSources({ exifr, force, quiet }) {
 
     const stillExt = extname(group.stillPath).toLowerCase();
     const isConvertible = CONVERTIBLE_IMAGE_EXTENSIONS.has(stillExt);
-    const destImageExt = isConvertible ? '.jpg' : stillExt;
-    const destImagePath = resolve(galleryDir, group.relDir, `${group.stem}${destImageExt}`);
+    const destImageExt = isConvertible || stillExt === '.jpg' || stillExt === '.jpeg' ? '.jpg' : stillExt;
+    const destImagePath = resolve(galleryDir, group.relDir, `${mappedStem}${destImageExt}`);
+    const maxDim = mappedStem === 'astro-orion-nebula-m42' ? 2400 : MAX_WEB_IMAGE_DIMENSION;
     const webSrc = `/photos/gallery/${relative(galleryDir, destImagePath).split('\\').join('/')}`;
 
     // Read EXIF + GPS from unmodified original BEFORE converting HEIC/HEIF
-    const meta = await readExifAndGps(exifr, group.stillPath);
+    const meta = await readMetadata(swiftIncomingMap, exifr, group.stillPath);
     preservedMetaBySrc.set(webSrc, meta);
 
     if (needsRebuild(group.stillPath, destImagePath, force)) {
-      if (isConvertible) {
-        const tool = convertImageToJpeg(group.stillPath, destImagePath);
+      const needsResizeOrConvert =
+        isConvertible ||
+        ((meta.width ?? 0) > maxDim || (meta.height ?? 0) > maxDim);
+
+      if (needsResizeOrConvert || stillExt === '.jpg' || stillExt === '.jpeg') {
+        const tool = convertImageToWebJpeg(group.stillPath, destImagePath, maxDim);
         convertedImages += 1;
         if (!quiet) {
           console.log(
@@ -414,7 +730,7 @@ async function processIncomingSources({ exifr, force, quiet }) {
     }
 
     if (group.videoPath) {
-      const destVideoPath = resolve(galleryDir, group.relDir, `${group.stem}.mp4`);
+      const destVideoPath = resolve(galleryDir, group.relDir, `${mappedStem}.mp4`);
       if (needsRebuild(group.videoPath, destVideoPath, force)) {
         try {
           const tool = convertVideoToMp4(group.videoPath, destVideoPath);
@@ -453,23 +769,22 @@ async function buildGalleryItems({ exifr, preservedMetaBySrc }) {
     }
   }
 
+  const swiftGalleryMap = inspectWithSwift(images);
   const items = [];
+
   for (const imagePath of images) {
     const relFromGallery = relative(galleryDir, imagePath).split('\\').join('/');
     const stemKey = relFromGallery.replace(/\.[^.]+$/, '').toLowerCase();
     const src = `/photos/gallery/${relFromGallery}`;
     const liveVideoSrc = videoByStem.get(stemKey);
 
+    const galleryMeta = await readMetadata(swiftGalleryMap, exifr, imagePath);
     const preservedMeta = preservedMetaBySrc.get(src);
-    const galleryMeta = await readExifAndGps(exifr, imagePath);
     const meta = preservedMeta ?? galleryMeta;
     const measured = measureDimensionsWithSips(imagePath);
 
-    let width = measured?.width ?? meta.exifWidth ?? 1200;
-    let height = measured?.height ?? meta.exifHeight ?? 800;
-    if (galleryMeta.rotated) {
-      [width, height] = [height, width];
-    }
+    const width = galleryMeta.width ?? measured?.width ?? meta.width ?? 1200;
+    const height = galleryMeta.height ?? measured?.height ?? meta.height ?? 800;
 
     const id = relFromGallery
       .replace(/\.[^.]+$/, '')
@@ -512,10 +827,16 @@ async function buildGalleryItems({ exifr, preservedMetaBySrc }) {
 async function main() {
   const jsonOnly = process.argv.includes('--json');
   const force = process.argv.includes('--force');
+  const processIncoming = !process.argv.includes('--gallery-only');
   const exifr = await loadExifr();
 
   const { preservedMetaBySrc, convertedImages, convertedVideos, incomingGroupCount } =
-    await processIncomingSources({ exifr, force, quiet: jsonOnly });
+    await processIncomingSources({
+      exifr,
+      force,
+      quiet: jsonOnly,
+      processIncoming,
+    });
 
   const items = await buildGalleryItems({ exifr, preservedMetaBySrc });
 
@@ -523,9 +844,6 @@ async function main() {
     console.log(
       `sync-photos: incoming=${incomingGroupCount} group(s) (converted ${convertedImages} image(s), ${convertedVideos} Live Photo video(s)); gallery=${items.length} image(s).`,
     );
-    if (!exifr) {
-      console.log('sync-photos: exifr not available; continuing without EXIF/GPS extraction.');
-    }
   }
 
   if (jsonOnly) {

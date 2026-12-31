@@ -14,7 +14,7 @@ This guide explains how to update academic records, personal essays, landscape p
 | Personal hero, hobbies, field notes / 个人空间简介、爱好、摄影随笔 | `src/data/personal.ts` | `PERSONAL_PROFILE`, `HOBBIES`, `FIELD_NOTES` |
 | Gallery categories & photo items / 画廊分类与照片列表 | `src/data/gallery.ts` | `GALLERY_CATEGORIES`, `PHOTOS` |
 | Interface labels & headings / 界面双语固定文案 | `src/data/i18n.ts` | `UI_COPY` |
-| Unmodified Apple Photos drop-in / 原图导入目录 | `public/photos/incoming/` | Place `.HEIC`/`.JPG` + `.MOV` pairs here before running `npm run sync:photos` |
+| Unmodified Apple Photos drop-in / 原图导入目录 | `public/photos/incoming/` | Place raw `.HEIC`/`.JPG`/`.MOV`/`.mp4` files here (gitignored & excluded from `dist/`) |
 | Web-ready gallery assets / 画廊静态资源目录 | `public/photos/gallery/` | Stores converted `.jpg` photos and `.mp4` Live Photo loops |
 
 > **Tip / 提示**：Every bilingual string uses the `LocalizedText` object `{ en: '...', zh: '...' }`. Always fill in both `en` and `zh` so language switching remains seamless.
@@ -166,13 +166,13 @@ Useful optional flags / 可选参数：
 - `npm run sync:photos -- --json` — print JSON output only.
 
 `scripts/sync-photos.mjs` automatically:
-1. Reads **EXIF** (`camera`, `lens`, `focalLength`, `aperture`, `shutter`, `iso`, `date`) and **GPS** (`coordinates: { lat, lon }`) from the unmodified original **before** format conversion.
-2. Converts `.heic` / `.heif` / `.tif` / `.tiff` files to web-ready `.jpg` via macOS `/usr/bin/sips` (quality 90; `magick` / `ffmpeg` fallback on non-macOS) inside `public/photos/gallery/`.
-3. Auto-pairs same-stem `.mov` / `.mp4` / `.m4v` Live Photo companion videos and converts `.mov` to browser-playable H.264 `.mp4` via macOS `/usr/bin/avconvert --preset Preset1920x1080` (`ffmpeg` fallback on Linux/Windows) inside `public/photos/gallery/`, setting `liveVideoSrc`.
-4. Measures exact pixel `width` and `height` via `sips` so masonry cards reserve the exact aspect ratio without layout shift.
+1. Reads **EXIF** (`camera`, `lens`, `focalLength`, `aperture`, `shutter`, `iso`, `date`) and **GPS** (`coordinates: { lat, lon }`) via macOS `swift` + `ImageIO` (with `exifr` fallback) from the unmodified original **before** format conversion.
+2. Converts `.heic` / `.heif` / `.tif` / `.tiff` / `.jpg` files to upright web-ready `.jpg` (max 2200px long edge, quality 85) via `ImageIO` / `/usr/bin/sips` (`magick` / `ffmpeg` fallback on non-macOS) inside `public/photos/gallery/`.
+3. Auto-pairs same-stem `.mov` / `.mp4` / `.m4v` Live Photo companion videos and converts `.mov`/`.mp4` to browser-playable H.264 `.mp4` via macOS `/usr/bin/avconvert --preset Preset1280x720` (`ffmpeg` fallback on Linux/Windows) inside `public/photos/gallery/`, setting `liveVideoSrc`.
+4. Measures exact upright pixel `width` and `height` via `ImageIO` / `sips` so masonry cards reserve the exact aspect ratio without layout shift.
 5. Prints ready-to-paste TypeScript `PhotoItem[]` entries.
 
-> **Cleanup Tip / 仓库体积提示**：After `npm run sync:photos` finishes generating `.jpg` / `.mp4` outputs in `public/photos/gallery/`, move or delete the large raw `.HEIC` / `.MOV` originals out of `public/photos/incoming/` before committing to GitHub if you want to keep your repository lightweight.
+> **Safe Local Storage / 隐私与仓库体积说明**：`public/photos/incoming/*` (except `.gitkeep`) is already listed in `.gitignore`, and `scripts/postbuild.mjs` automatically deletes `dist/photos/incoming/` after `vite build`. You can safely keep raw `.HEIC`, `.MOV`, and `.mp4` originals inside `public/photos/incoming/` locally—only the lightweight web-optimized `.jpg` and `.mp4` files in `public/photos/gallery/` are committed to Git and deployed to GitHub Pages.
 
 ### Step 3: Add or Update Entries in `src/data/gallery.ts` / 写入画廊配置
 
