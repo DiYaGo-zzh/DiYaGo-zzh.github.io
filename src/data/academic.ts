@@ -317,12 +317,19 @@ export const EDUCATION: EducationItem[] = [
       zh: '硕士研究生',
     },
     major: {
-      en: 'Artificial Intelligence',
-      zh: '人工智能',
+      en: 'Key Laboratory of Multimedia Trusted Perception and Efficient Computing (MOE) & Fujian Key Laboratory of Urban Intelligent Sensing and Computing',
+      zh: '多媒体可信感知与高效计算教育部重点实验室 · 福建省城市智能感知与计算重点实验室',
     },
     institution: {
       en: 'Institute of Artificial Intelligence (now School of Artificial Intelligence), Xiamen University',
       zh: '厦门大学人工智能研究院（现人工智能学院）',
+    },
+    advisor: {
+      name: {
+        en: 'Prof. Hanzi Wang',
+        zh: '王菡子 教授',
+      },
+      url: 'https://pami.xmu.edu.cn/hanzi/',
     },
   },
   {
