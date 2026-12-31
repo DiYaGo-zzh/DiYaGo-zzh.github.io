@@ -1,0 +1,186 @@
+import { useMemo, useState } from 'react';
+import { Info, MapPin } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { GALLERY_CATEGORIES, PHOTOS } from '../../data/gallery';
+import { UI_COPY } from '../../data/i18n';
+import type { PhotoCategory } from '../../types/site';
+import { LightboxModal } from './LightboxModal';
+
+export function PhotoGallery() {
+  const { t } = useApp();
+  const [activeCategory, setActiveCategory] = useState<PhotoCategory>('all');
+  const [selectedPhotoId, setSelectedPhotoId] = useState<string | null>(null);
+
+  const filteredPhotos = useMemo(() => {
+    if (activeCategory === 'all') {
+      return PHOTOS;
+    }
+    return PHOTOS.filter((photo) => photo.category === activeCategory);
+  }, [activeCategory]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<PhotoCategory, number> = {
+      all: PHOTOS.length,
+      coast: 0,
+      mountain: 0,
+      night: 0,
+      urban: 0,
+    };
+    for (const photo of PHOTOS) {
+      counts[photo.category] += 1;
+    }
+    return counts;
+  }, []);
+
+  const selectedIndex = useMemo(() => {
+    if (!selectedPhotoId) return -1;
+    return filteredPhotos.findIndex((photo) => photo.id === selectedPhotoId);
+  }, [filteredPhotos, selectedPhotoId]);
+
+  const hasSamples = useMemo(
+    () => PHOTOS.some((photo) => photo.isSample),
+    [],
+  );
+
+  const handleCategoryChange = (category: PhotoCategory) => {
+    setActiveCategory(category);
+    setSelectedPhotoId(null);
+  };
+
+  return (
+    <section
+      id="gallery"
+      className="scroll-mt-24 border-b border-[var(--border-subtle)] py-12 sm:py-14"
+    >
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 className="font-serif text-2xl font-medium tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            {t(UI_COPY.personal.galleryHeading)}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+            {t(UI_COPY.personal.gallerySubheading)}
+          </p>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label={t(UI_COPY.personal.galleryHeading)}
+          className="flex flex-wrap gap-2"
+        >
+          {GALLERY_CATEGORIES.map((category) => {
+            const isActive = activeCategory === category.id;
+            const count = categoryCounts[category.id] ?? 0;
+
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategoryChange(category.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gallery)] ${
+                  isActive
+                    ? 'border-[var(--accent-gallery)] bg-[var(--accent-gallery)] text-white shadow-xs'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <span>{t(category.label)}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    isActive ? 'text-white/80' : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Subtle sample placeholder notice */}
+      {hasSamples && (
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/75 px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+          <Info
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gallery)]"
+            aria-hidden="true"
+          />
+          <p>{t(UI_COPY.personal.sampleNotice)}</p>
+        </div>
+      )}
+
+      {/* Adaptive Masonry Grid */}
+      <div className="mt-7 columns-1 gap-5 sm:columns-2 lg:columns-3">
+        {filteredPhotos.map((photo) => (
+          <figure key={photo.id} className="mb-5 block w-full break-inside-avoid">
+            <button
+              type="button"
+              onClick={() => setSelectedPhotoId(photo.id)}
+              aria-label={`${t(photo.title)} — ${t(photo.location)}`}
+              className="group block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-left shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gallery)]"
+            >
+              <div
+                className="relative w-full overflow-hidden bg-[var(--bg-subtle)]"
+                style={
+                  photo.width > 0 && photo.height > 0
+                    ? { aspectRatio: `${photo.width} / ${photo.height}` }
+                    : undefined
+                }
+              >
+                <img
+                  src={photo.src}
+                  alt={t(photo.title)}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                {photo.isSample && (
+                  <span className="pointer-events-none absolute top-3 right-3 rounded-full border border-white/20 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wide text-white/90 backdrop-blur-md">
+                    {t(UI_COPY.personal.sampleBadge)}
+                  </span>
+                )}
+              </div>
+
+              <figcaption className="px-4 py-3.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-serif text-base font-medium leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-gallery)]">
+                    {t(photo.title)}
+                  </h3>
+                  {photo.exif?.focalLength && (
+                    <span className="shrink-0 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                      {photo.exif.focalLength}
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+                  <span className="inline-flex min-w-0 items-center gap-1 truncate">
+                    <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{t(photo.location)}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-[11px]">{photo.date}</span>
+                </div>
+              </figcaption>
+            </button>
+          </figure>
+        ))}
+      </div>
+
+      {selectedIndex >= 0 && (
+        <LightboxModal
+          photos={filteredPhotos}
+          currentIndex={selectedIndex}
+          onClose={() => setSelectedPhotoId(null)}
+          onSelectIndex={(index) => {
+            const next = filteredPhotos[index];
+            if (next) {
+              setSelectedPhotoId(next.id);
+            }
+          }}
+        />
+      )}
+    </section>
+  );
+}

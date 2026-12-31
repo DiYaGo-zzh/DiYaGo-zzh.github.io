@@ -1,15 +1,21 @@
-export default function App() {
+import { useApp } from './context/AppContext';
+import { AcademicView } from './components/academic/AcademicView';
+import { Footer } from './components/layout/Footer';
+import { Header } from './components/layout/Header';
+import { PersonalView } from './components/personal/PersonalView';
+
+export function App() {
+  const { space } = useApp();
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
-      <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent-academic)]">
-        DiYaGo
-      </p>
-      <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
-        Zhihong Zheng (郑智鸿)
-      </h1>
-      <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-        Project scaffold ready.
-      </p>
-    </main>
+    <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <Header />
+      <main className="flex-1">
+        {space === 'academic' ? <AcademicView /> : <PersonalView />}
+      </main>
+      <Footer />
+    </div>
   );
 }
+
+export default App;

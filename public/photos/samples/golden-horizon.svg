@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" width="1400" height="600" role="img" aria-label="Panoramic Golden Horizon">
+  <defs>
+    <linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#293A52" />
+      <stop offset="35%" stop-color="#58637B" />
+      <stop offset="68%" stop-color="#C87E5A" />
+      <stop offset="100%" stop-color="#F6CE8E" />
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="38%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#FFF5D9" stop-opacity="0.96" />
+      <stop offset="22%" stop-color="#F8C882" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#D78054" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#58637B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7AA73" />
+      <stop offset="22%" stop-color="#8A6B69" />
+      <stop offset="60%" stop-color="#374357" />
+      <stop offset="100%" stop-color="#1E2634" />
+    </linearGradient>
+    <filter id="wispBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Panoramic sky -->
+  <rect width="1400" height="372" fill="url(#goldSky)" />
+  <rect width="1400" height="385" fill="url(#horizonGlow)" />
+
+  <!-- Sweeping high golden clouds -->
+  <g filter="url(#wispBlur)">
+    <path d="M40 120 Q360 72 720 116 T1340 94 L1340 114 Q920 122 520 142 T40 138 Z" fill="#F2B37E" opacity="0.34" />
+    <path d="M180 208 Q520 172 860 198 T1320 184 L1320 202 Q910 212 520 220 T180 218 Z" fill="#FAD298" opacity="0.42" />
+  </g>
+
+  <!-- Low sun glow -->
+  <circle cx="532" cy="346" r="34" fill="#FFF3D4" opacity="0.94" />
+
+  <!-- Far sweeping cape on right -->
+  <path d="M780 372 L960 340 L1145 324 L1325 294 L1400 286 L1400 372 Z" fill="#32384B" opacity="0.72" />
+  <path d="M980 372 L1135 342 L1295 316 L1400 308 L1400 372 Z" fill="#202534" />
+
+  <!-- Wide ocean -->
+  <rect x="0" y="372" width="1400" height="228" fill="url(#goldSea)" />
+
+  <!-- Golden shimmer path -->
+  <g opacity="0.82">
+    <ellipse cx="532" cy="380" rx="140" ry="3.5" fill="#FFE7B3" />
+    <ellipse cx="532" cy="392" rx="116" ry="3.5" fill="#FAD08B" opacity="0.75" />
+    <ellipse cx="535" cy="408" rx="128" ry="4" fill="#F3B872" opacity="0.62" />
+    <ellipse cx="528" cy="426" rx="95" ry="3.5" fill="#E39D63" opacity="0.5" />
+    <ellipse cx="536" cy="448" rx="108" ry="4" fill="#CE885B" opacity="0.4" />
+  </g>
+
+  <!-- Gentle tide & surf lines -->
+  <path d="M0 492 Q290 478 580 496 T1160 486 T1400 496" fill="none" stroke="#F7D59C" stroke-width="2" opacity="0.42" />
+  <path d="M0 534 Q340 518 690 540 T1400 526" fill="none" stroke="#EAB880" stroke-width="2.5" opacity="0.34" />
+
+  <!-- Wet sand tide flat foreground -->
+  <path d="M0 554 Q420 538 820 562 T1400 548 L1400 600 L0 600 Z" fill="#171E2A" />
+  <path d="M0 572 Q360 560 760 580 T1400 568" fill="none" stroke="#D99B6B" stroke-width="1.5" opacity="0.28" />
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="After-Rain Bamboo Ravine">
+  <defs>
+    <linearGradient id="valleySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#879C93" />
+      <stop offset="48%" stop-color="#B8C7BC" />
+      <stop offset="100%" stop-color="#E2EAE1" />
+    </linearGradient>
+    <linearGradient id="valleyMist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5EDE4" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ECF2EB" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#DCE6DC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="waterfall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F7F1" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#DCE9DF" stop-opacity="0.3" />
+    </linearGradient>
+    <filter id="bambooFog" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+  </defs>
+
+  <!-- Soft sage-mist atmosphere -->
+  <rect width="1200" height="900" fill="url(#valleySky)" />
+
+  <!-- Distant misty peaks -->
+  <path d="M0 440 L180 315 L365 390 L575 260 L795 365 L995 280 L1200 355 L1200 900 L0 900 Z" fill="#6D8479" opacity="0.45" />
+  <path d="M0 530 L240 390 L460 470 L680 355 L920 465 L1200 395 L1200 900 L0 900 Z" fill="#4E665B" opacity="0.72" />
+
+  <!-- Slender hillside waterfall -->
+  <path d="M675 370 Q680 455 674 565 L690 565 Q692 455 686 370 Z" fill="url(#waterfall)" />
+  <ellipse cx="682" cy="568" rx="46" ry="12" fill="#ECF2EB" opacity="0.65" filter="url(#bambooFog)" />
+
+  <!-- Valley mist veil -->
+  <rect x="-40" y="455" width="1280" height="150" fill="url(#valleyMist)" filter="url(#bambooFog)" />
+
+  <!-- Midground bamboo stalks (soft olive-jade) -->
+  <g stroke="#394F45" stroke-linecap="round" opacity="0.58">
+    <path d="M220 900 Q235 450 265 0" stroke-width="6" fill="none" />
+    <path d="M310 900 Q300 480 285 0" stroke-width="5" fill="none" />
+    <path d="M460 900 Q475 440 495 0" stroke-width="4.5" fill="none" />
+    <path d="M770 900 Q758 460 735 0" stroke-width="5" fill="none" />
+    <path d="M890 900 Q912 450 938 0" stroke-width="6" fill="none" />
+    <path d="M985 900 Q970 460 955 0" stroke-width="4.5" fill="none" />
+  </g>
+
+  <!-- Midground terraced ravine floor -->
+  <path d="M0 680 Q320 625 600 672 T1200 638 L1200 900 L0 900 Z" fill="#2A3B33" />
+  <path d="M0 765 Q410 718 760 778 T1200 742 L1200 900 L0 900 Z" fill="#1B2722" />
+
+  <!-- Foreground dark bamboo stalks -->
+  <g stroke="#141F1A" stroke-linecap="round" fill="none">
+    <path d="M92 900 Q114 450 148 0" stroke-width="11" />
+    <path d="M168 900 Q158 450 132 0" stroke-width="8" />
+    <path d="M1045 900 Q1022 450 996 0" stroke-width="10" />
+    <path d="M1125 900 Q1140 450 1168 0" stroke-width="12" />
+  </g>
+
+  <!-- Bamboo nodes & delicate leaf clusters -->
+  <g fill="#17231E">
+    <path d="M118 220 Q170 205 210 232 Q165 224 118 220 Z" />
+    <path d="M124 226 Q178 232 204 264 Q158 248 124 226 Z" />
+    <path d="M135 128 Q186 112 225 138 Q182 132 135 128 Z" />
+    <path d="M148 390 Q98 374 52 402 Q104 394 148 390 Z" />
+
+    <path d="M1018 188 Q966 174 926 202 Q974 194 1018 188 Z" />
+    <path d="M1022 194 Q968 202 942 234 Q986 218 1022 194 Z" />
+    <path d="M1140 278 Q1086 264 1044 292 Q1092 284 1140 278 Z" />
+    <path d="M1148 412 Q1098 398 1058 424 Q1102 416 1148 412 Z" />
+  </g>
+
+  <!-- Soft drifting foreground mist -->
+  <ellipse cx="600" cy="692" rx="540" ry="42" fill="#DCE6DC" opacity="0.22" filter="url(#bambooFog)" />
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Layered Mist at First Light">
+  <defs>
+    <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#44576D" />
+      <stop offset="35%" stop-color="#7B8FA1" />
+      <stop offset="68%" stop-color="#C9BEB3" />
+      <stop offset="100%" stop-color="#EFE4D6" />
+    </linearGradient>
+    <radialGradient id="morningSun" cx="62%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.95" />
+      <stop offset="28%" stop-color="#F7D8AD" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#C9BEB3" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE3DA" stop-opacity="0" />
+      <stop offset="50%" stop-color="#EFE9E0" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#E4DDD3" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7D8C9B" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#B9BCC0" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B6C7D" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#8B98A4" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="ridge3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E4E5E" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#606F7E" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="ridge4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27323F" />
+      <stop offset="100%" stop-color="#364250" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="ridge5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171E26" />
+      <stop offset="100%" stop-color="#0E1318" />
+    </linearGradient>
+    <filter id="fogBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+  </defs>
+
+  <!-- Dawn atmosphere -->
+  <rect width="900" height="1200" fill="url(#dawnSky)" />
+  <rect width="900" height="720" fill="url(#morningSun)" />
+
+  <!-- Morning sun disc -->
+  <circle cx="558" cy="368" r="38" fill="#FFF4DE" opacity="0.9" />
+
+  <!-- Furthest mountain range -->
+  <path d="M0 540 L110 470 L235 512 L365 426 L495 492 L620 445 L770 495 L900 452 L900 780 L0 780 Z" fill="url(#ridge1)" />
+
+  <!-- High valley mist -->
+  <rect x="-40" y="495" width="980" height="120" fill="url(#mistBand)" filter="url(#fogBlur)" />
+
+  <!-- Second mountain layer -->
+  <path d="M0 630 L85 550 L215 588 L330 510 L465 595 L590 520 L745 572 L900 508 L900 900 L0 900 Z" fill="url(#ridge2)" />
+  <!-- Subtle dawn rim highlights -->
+  <path d="M330 510 L465 595 M590 520 L745 572" stroke="#F4DEC2" stroke-width="1.5" opacity="0.45" />
+
+  <!-- Mid-valley mist sea -->
+  <rect x="-40" y="610" width="980" height="150" fill="url(#mistBand)" filter="url(#fogBlur)" />
+
+  <!-- Third mountain layer -->
+  <path d="M0 725 L135 636 L275 712 L420 624 L545 706 L695 642 L830 698 L900 668 L900 1050 L0 1050 Z" fill="url(#ridge3)" />
+
+  <!-- Drifting lower cloud layer -->
+  <g filter="url(#fogBlur)" opacity="0.72">
+    <ellipse cx="240" cy="790" rx="280" ry="52" fill="#EDE5DA" />
+    <ellipse cx="640" cy="825" rx="310" ry="56" fill="#E6DDD1" />
+  </g>
+
+  <!-- Fourth steep ridge -->
+  <path d="M0 845 L175 764 L320 848 L480 785 L625 876 L795 790 L900 832 L900 1200 L0 1200 Z" fill="url(#ridge4)" />
+
+  <!-- Lower gorge mist -->
+  <rect x="-40" y="885" width="980" height="115" fill="url(#mistBand)" filter="url(#fogBlur)" opacity="0.65" />
+
+  <!-- Foreground dark cliff spurs -->
+  <path d="M0 950 L165 908 L345 1030 L495 1062 L665 995 L900 946 L900 1200 L0 1200 Z" fill="url(#ridge5)" />
+
+  <!-- Foreground pine silhouettes on left ridge -->
+  <g fill="#10151B">
+    <path d="M72 932 L78 860 L84 932 Z" />
+    <path d="M54 888 Q78 864 102 888 Q78 878 54 888 Z" />
+    <path d="M58 905 Q78 885 98 905 Q78 896 58 905 Z" />
+
+    <path d="M128 920 L133 838 L138 920 Z" />
+    <path d="M104 868 Q133 842 160 868 Q133 856 104 868 Z" />
+    <path d="M108 886 Q133 864 156 886 Q133 875 108 886 Z" />
+    <path d="M113 904 Q133 886 152 904 Q133 894 113 904 Z" />
+
+    <path d="M180 944 L184 892 L188 944 Z" />
+    <path d="M164 912 Q184 895 204 912 Q184 904 164 912 Z" />
+
+    <!-- Right spur pines -->
+    <path d="M792 970 L796 902 L800 970 Z" />
+    <path d="M772 928 Q796 905 818 928 Q796 918 772 928 Z" />
+    <path d="M776 946 Q796 926 815 946 Q796 936 776 946 Z" />
+  </g>
+</svg>

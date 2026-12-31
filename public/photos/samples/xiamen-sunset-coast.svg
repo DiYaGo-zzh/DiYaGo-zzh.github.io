@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Island Dusk and Tidal Glow">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192338" />
+      <stop offset="32%" stop-color="#35425E" />
+      <stop offset="62%" stop-color="#9A5344" />
+      <stop offset="86%" stop-color="#D98254" />
+      <stop offset="100%" stop-color="#F2BF7D" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="56%" cy="56%" r="42%">
+      <stop offset="0%" stop-color="#FFF3D1" stop-opacity="0.98" />
+      <stop offset="16%" stop-color="#FBD089" stop-opacity="0.82" />
+      <stop offset="45%" stop-color="#DF7C4F" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#35425E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4845E" />
+      <stop offset="18%" stop-color="#764C53" />
+      <stop offset="52%" stop-color="#273248" />
+      <stop offset="100%" stop-color="#121824" />
+    </linearGradient>
+    <linearGradient id="cloudWarm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#323A52" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#F1A773" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#323A52" stop-opacity="0.15" />
+    </linearGradient>
+    <linearGradient id="farIsland" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3C3950" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#292A3D" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="headland" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2333" />
+      <stop offset="100%" stop-color="#0E121B" />
+    </linearGradient>
+    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+    <filter id="subtleBlur" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+
+  <!-- Sky backdrop -->
+  <rect width="1200" height="500" fill="url(#sky)" />
+  <rect width="1200" height="520" fill="url(#sunGlow)" />
+
+  <!-- High twilight clouds -->
+  <g filter="url(#softBlur)">
+    <path d="M-40 165 Q210 132 450 168 T960 148 T1260 175 L1260 198 Q980 180 650 196 T180 188 L-40 192 Z" fill="#2A334B" opacity="0.45" />
+    <path d="M120 265 Q380 232 660 258 T1150 245 L1150 272 Q860 268 580 282 T120 282 Z" fill="url(#cloudWarm)" />
+    <path d="M290 345 Q540 324 790 340 T1080 332 L1080 352 Q760 358 460 355 Z" fill="#F6C384" opacity="0.32" />
+  </g>
+
+  <!-- Setting sun disc -->
+  <circle cx="672" cy="432" r="46" fill="#FFECC4" opacity="0.96" />
+  <circle cx="672" cy="432" r="68" fill="#F9BD73" opacity="0.28" />
+
+  <!-- Distant misty mountain islands -->
+  <path d="M0 468 L135 446 L265 456 L420 434 L545 454 L638 468 Z" fill="#5D4756" opacity="0.58" />
+  <path d="M745 468 L860 442 L995 450 L1115 430 L1200 448 L1200 468 Z" fill="#4E3F52" opacity="0.65" />
+
+  <!-- Midground island ridge -->
+  <path d="M0 470 L95 456 L190 462 L305 442 L435 464 L520 470 Z" fill="url(#farIsland)" />
+
+  <!-- Sea surface -->
+  <rect x="0" y="468" width="1200" height="332" fill="url(#sea)" />
+
+  <!-- Horizon haze band -->
+  <rect x="0" y="463" width="1200" height="10" fill="#F5BA7A" opacity="0.35" filter="url(#subtleBlur)" />
+
+  <!-- Sun reflection path on water -->
+  <g opacity="0.88">
+    <ellipse cx="672" cy="476" rx="115" ry="4.5" fill="#FDE3AD" opacity="0.85" />
+    <ellipse cx="670" cy="488" rx="92" ry="4" fill="#FBC982" opacity="0.75" />
+    <ellipse cx="675" cy="502" rx="108" ry="4.5" fill="#F7BA71" opacity="0.68" />
+    <ellipse cx="668" cy="518" rx="82" ry="4" fill="#EFA363" opacity="0.6" />
+    <ellipse cx="676" cy="536" rx="96" ry="4.5" fill="#E6945A" opacity="0.52" />
+    <ellipse cx="669" cy="558" rx="74" ry="4" fill="#DC8452" opacity="0.45" />
+    <ellipse cx="674" cy="582" rx="88" ry="4" fill="#CD784E" opacity="0.38" />
+    <ellipse cx="666" cy="610" rx="64" ry="3.5" fill="#C46F4B" opacity="0.3" />
+    <ellipse cx="676" cy="642" rx="76" ry="3.5" fill="#B56546" opacity="0.22" />
+    <ellipse cx="670" cy="680" rx="58" ry="3" fill="#A65B43" opacity="0.16" />
+  </g>
+
+  <!-- Subtle dark wave bands -->
+  <g fill="#192030" opacity="0.32">
+    <rect x="60" y="514" width="240" height="2.5" rx="1.2" />
+    <rect x="860" y="528" width="280" height="2.5" rx="1.2" />
+    <rect x="180" y="566" width="320" height="3" rx="1.5" />
+    <rect x="820" y="592" width="300" height="3" rx="1.5" />
+    <rect x="90" y="644" width="420" height="3.5" rx="1.7" />
+    <rect x="760" y="672" width="360" height="3.5" rx="1.7" />
+  </g>
+
+  <!-- Distant sailboat silhouette -->
+  <g transform="translate(835, 456)" fill="#1D2231">
+    <path d="M0 12 L26 12 L22 15 L3 15 Z" />
+    <path d="M12 12 L12 -14 L22 10 Z" />
+    <path d="M10 11 L10 -8 L2 10 Z" opacity="0.85" />
+  </g>
+
+  <!-- Foreground dark coastal headland and lighthouse on right -->
+  <path d="M895 492 Q975 456 1075 446 L1200 434 L1200 508 L885 508 Z" fill="url(#headland)" />
+  <g transform="translate(1058, 408)">
+    <path d="M4 38 L8 6 L14 6 L18 38 Z" fill="#171C28" />
+    <rect x="7" y="1" width="8" height="6" rx="1" fill="#171C28" />
+    <circle cx="11" cy="4" r="3" fill="#FFE6A3" />
+    <circle cx="11" cy="4" r="11" fill="#FAD27A" opacity="0.28" />
+  </g>
+
+  <!-- Foreground tide shore & rocky curve on left -->
+  <path d="M0 672 Q185 696 365 734 Q545 770 760 778 Q985 786 1200 752 L1200 800 L0 800 Z" fill="#111621" />
+  <path d="M0 726 Q145 702 250 738 Q340 768 475 800 L0 800 Z" fill="#0A0D14" />
+  <path d="M840 800 Q960 742 1090 734 Q1155 730 1200 742 L1200 800 Z" fill="#0C1018" />
+
+  <!-- Shore foam highlight -->
+  <path d="M8 674 Q190 698 370 735 Q540 768 750 777" fill="none" stroke="#E5A275" stroke-width="2" opacity="0.32" />
+
+  <!-- Seabird silhouettes -->
+  <g fill="none" stroke="#26283B" stroke-width="1.8" stroke-linecap="round">
+    <path d="M452 292 Q462 284 470 293 Q478 284 488 292" />
+    <path d="M518 312 Q525 306 531 312 Q537 306 544 312" />
+    <path d="M484 328 Q490 323 495 328 Q500 323 506 328" />
+  </g>
+</svg>
