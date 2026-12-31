@@ -31,12 +31,16 @@ export function EducationSection() {
                 {t(item.period)}
               </p>
 
-              <h3 className="mt-1.5 font-serif text-base sm:text-lg font-medium text-[var(--text-primary)]">
-                {t(item.degree)} · {t(item.major)}
+              <h3 className="mt-1.5 font-serif text-base sm:text-lg font-medium leading-snug text-[var(--text-primary)]">
+                {t(item.degree)}
               </h3>
 
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
                 {t(item.institution)}
+              </p>
+
+              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
+                {t(item.major)}
               </p>
 
               {item.advisor && (

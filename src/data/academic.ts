@@ -40,8 +40,8 @@ export const ACADEMIC_PROFILE: AcademicProfile = {
     zh: '博士研究生',
   },
   affiliation: {
-    en: 'Key Laboratory of Multimedia Trusted Perception and Efficient Computing, School of Informatics, Xiamen University',
-    zh: '厦门大学信息学院 · 多媒体可信感知与高效计算教育部重点实验室',
+    en: 'Key Laboratory of Multimedia Trusted Perception and Efficient Computing, Ministry of Education of China, and Fujian Key Laboratory of Urban Intelligent Sensing and Computing, School of Informatics (National Pilot School of Software), Xiamen University',
+    zh: '厦门大学信息学院（国家示范性软件学院） · 多媒体可信感知与高效计算教育部重点实验室 · 福建省城市智能感知与计算重点实验室',
   },
   location: {
     en: 'Xiamen, China',
@@ -50,12 +50,12 @@ export const ACADEMIC_PROFILE: AcademicProfile = {
   avatar: '/avatar.jpg',
   bioParagraphs: [
     {
-      en: 'I am currently pursuing the Ph.D. degree at the Key Laboratory of Multimedia Trusted Perception and Efficient Computing, School of Informatics, Xiamen University, advised by Prof. Hanzi Wang.',
-      zh: '目前就读于厦门大学信息学院多媒体可信感知与高效计算教育部重点实验室，攻读博士学位，师从王菡子教授。',
+      en: 'I am currently pursuing the Ph.D. degree at the Key Laboratory of Multimedia Trusted Perception and Efficient Computing, Ministry of Education of China, and the Fujian Key Laboratory of Urban Intelligent Sensing and Computing, School of Informatics (National Pilot School of Software), Xiamen University, advised by Prof. Hanzi Wang.',
+      zh: '目前就读于厦门大学信息学院（国家示范性软件学院），隶属于多媒体可信感知与高效计算教育部重点实验室、福建省城市智能感知与计算重点实验室，攻读博士学位，师从王菡子教授。',
     },
     {
-      en: 'Previously, I completed my M.S. studies in Artificial Intelligence at Xiamen University, and received my B.S. degree from the School of Software at Jiangxi Agricultural University, where I was advised by Prof. Wenbin Qian.',
-      zh: '此前，我在厦门大学人工智能专业完成硕士阶段学习，并于江西农业大学软件学院获得学士学位，本科期间师从钱文彬教授。',
+      en: 'Earlier, I joined the Institute of Artificial Intelligence (now School of Artificial Intelligence) at Xiamen University in 2024 to pursue my M.S. degree, and transitioned to the Ph.D. program via the successive Master–Ph.D. track in September 2026. Previously, I received my B.S. degree from the School of Software at Jiangxi Agricultural University, advised by Prof. Wenbin Qian.',
+      zh: '早些时候，我于 2024 年加入厦门大学人工智能研究院（现人工智能学院）攻读硕士学位，并于 2026 年 9 月硕博连读继续攻读博士学位。此前，我于江西农业大学软件学院获得学士学位，本科期间师从钱文彬教授。',
     },
   ],
   advisors: {
@@ -174,19 +174,19 @@ export const RECENT_NEWS: NewsItem[] = [
     },
     tag: {
       en: 'Milestone',
-      zh: '新程启航',
+      zh: '学业进展',
     },
     content: {
-      en: 'Started Ph.D. study at the School of Informatics, Xiamen University.',
-      zh: '正式进入厦门大学信息学院攻读博士学位。',
+      en: 'Transitioned into the Ph.D. program via the successive Master–Ph.D. track at the School of Informatics (National Pilot School of Software), Xiamen University.',
+      zh: '通过硕博连读继续在厦门大学信息学院（国家示范性软件学院）攻读博士学位。',
     },
   },
   {
     id: 'news-scholarship-2025',
-    date: '2025',
+    date: '2025-10',
     dateLabel: {
-      en: '2025',
-      zh: '2025',
+      en: 'Oct 2025',
+      zh: '2025.10',
     },
     tag: {
       en: 'Honor',
@@ -225,7 +225,7 @@ export const RECENT_NEWS: NewsItem[] = [
 export const HONORS: HonorItem[] = [
   {
     id: 'national-scholarship-2025',
-    year: '2025',
+    year: '2025.10',
     title: {
       en: 'National Scholarship for Graduate Students',
       zh: '研究生国家奖学金',
@@ -287,16 +287,16 @@ export const EDUCATION: EducationItem[] = [
       zh: '2026年9月 – 至今',
     },
     degree: {
-      en: 'Ph.D. Student',
-      zh: '博士研究生',
+      en: 'Ph.D. Student (Successive M.S.–Ph.D. Track)',
+      zh: '博士研究生（硕博连读）',
     },
     major: {
-      en: 'Key Laboratory of Multimedia Trusted Perception and Efficient Computing',
-      zh: '多媒体可信感知与高效计算教育部重点实验室',
+      en: 'Key Laboratory of Multimedia Trusted Perception and Efficient Computing (MOE) & Fujian Key Laboratory of Urban Intelligent Sensing and Computing',
+      zh: '多媒体可信感知与高效计算教育部重点实验室 · 福建省城市智能感知与计算重点实验室',
     },
     institution: {
-      en: 'School of Informatics, Xiamen University',
-      zh: '厦门大学信息学院',
+      en: 'School of Informatics (National Pilot School of Software), Xiamen University',
+      zh: '厦门大学信息学院（国家示范性软件学院）',
     },
     advisor: {
       name: {
@@ -321,8 +321,8 @@ export const EDUCATION: EducationItem[] = [
       zh: '人工智能',
     },
     institution: {
-      en: 'Xiamen University',
-      zh: '厦门大学',
+      en: 'Institute of Artificial Intelligence (now School of Artificial Intelligence), Xiamen University',
+      zh: '厦门大学人工智能研究院（现人工智能学院）',
     },
   },
   {

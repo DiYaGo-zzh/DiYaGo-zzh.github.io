@@ -86,24 +86,46 @@ function renderBioParagraph(text: string): ReactNode {
   );
 
   const parts = text.split(pattern);
-  return parts.map((part, idx) => {
+  const nodes: ReactNode[] = [];
+  let skipLeading = 0;
+
+  for (let idx = 0; idx < parts.length; idx += 1) {
+    const rawPart = parts[idx];
+    const part = skipLeading > 0 ? rawPart.slice(skipLeading) : rawPart;
+    skipLeading = 0;
+
+    if (!part) {
+      continue;
+    }
+
     const target = targets.find((item) => item.match === part);
     if (!target) {
-      return part;
+      nodes.push(part);
+      continue;
     }
-    return (
-      <a
-        key={`${part}-${idx}`}
-        href={target.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline font-medium text-[var(--accent-academic)] underline decoration-[var(--accent-academic)]/45 underline-offset-4 transition-colors hover:text-[var(--accent-academic-hover)] hover:decoration-[var(--accent-academic-hover)]"
-      >
-        {part}
-        <ArrowUpRight className="ml-0.5 inline h-3 w-3 -translate-y-0.5" aria-hidden="true" />
-      </a>
+
+    const nextPart = parts[idx + 1] ?? '';
+    const punctMatch = nextPart.match(/^([.,。，；;：:!?！？]+)/);
+    const trailingPunct = punctMatch ? punctMatch[1] : '';
+    skipLeading = trailingPunct.length;
+
+    nodes.push(
+      <span key={`${part}-${idx}`} className="whitespace-nowrap">
+        <a
+          href={target.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline font-medium text-[var(--accent-academic)] underline decoration-[var(--accent-academic)]/45 underline-offset-4 transition-colors hover:text-[var(--accent-academic-hover)] hover:decoration-[var(--accent-academic-hover)]"
+        >
+          {part}
+          <ArrowUpRight className="ml-0.5 inline h-3 w-3 -translate-y-0.5" aria-hidden="true" />
+        </a>
+        {trailingPunct}
+      </span>,
     );
-  });
+  }
+
+  return nodes;
 }
 
 interface ProfileHeroProps {
@@ -115,17 +137,17 @@ export function ProfileHero({ variant = 'full' }: ProfileHeroProps) {
   const emailLink = ACADEMIC_PROFILE.links.find((item) => item.id === 'email');
 
   const railBlock = (
-    <aside className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)]">
-      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:flex-col lg:items-start">
+    <aside className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)]">
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-start lg:flex-col lg:items-start">
         <img
           src={ACADEMIC_PROFILE.avatar}
           alt={t(ACADEMIC_PROFILE.name)}
           width={176}
           height={176}
-          className="h-24 w-24 shrink-0 rounded-2xl border border-[var(--border-subtle)] object-cover sm:h-28 sm:w-28 lg:h-40 lg:w-40"
+          className="h-24 w-24 shrink-0 rounded-2xl border border-[var(--border-subtle)] object-cover object-top sm:h-28 sm:w-28 lg:h-40 lg:w-40"
         />
 
-        <div className="min-w-0 flex-1">
+        <div className="w-full min-w-0 flex-1">
           <p className="font-mono text-xs font-medium tracking-wider uppercase text-[var(--accent-academic)]">
             @{ACADEMIC_PROFILE.handle}
           </p>
@@ -148,20 +170,20 @@ export function ProfileHero({ variant = 'full' }: ProfileHeroProps) {
             )}
           </h1>
 
-          <p className="mt-2.5 text-sm font-medium text-[var(--text-primary)]">
+          <p className="mt-2.5 w-full text-sm font-medium leading-snug text-[var(--text-primary)]">
             {t(ACADEMIC_PROFILE.role)}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-1.5 w-full break-words text-xs leading-[1.65] text-[var(--text-secondary)]">
             {t(ACADEMIC_PROFILE.affiliation)}
           </p>
 
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+          <p className="mt-3 inline-flex w-full items-center gap-1.5 text-xs text-[var(--text-muted)]">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent-academic)]" aria-hidden="true" />
             <span>{t(ACADEMIC_PROFILE.location)}</span>
           </p>
 
           {emailLink?.displayText && (
-            <p className="mt-1.5 truncate font-mono text-xs text-[var(--text-muted)]">
+            <p className="mt-1.5 w-full truncate font-mono text-xs text-[var(--text-muted)]">
               <a
                 href={emailLink.href}
                 className="transition-colors hover:text-[var(--accent-academic)]"
